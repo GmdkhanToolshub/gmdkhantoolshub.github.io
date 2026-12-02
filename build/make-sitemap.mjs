@@ -4,7 +4,7 @@ import fs from 'fs'; import path from 'path'; import { execSync } from 'child_pr
 const root = 'D:/GM_Claude'; const BASE = 'https://gmtoolshub.com';
 const now = new Date(); const TODAY = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
 // A page only gets a new date when something other than a ?v= cache tag changed.
-const plain = s => s.replace(/\?v=[0-9a-f]{8}/g, '').replace(/\r\n/g, '\n');
+const plain = s => s.replace(/<li><a href="[^"]*(?:editorial-policy|knowledge-hub)\/">[^<]*<\/a><\/li>/g, '').replace(/\?v=[0-9a-f]{8}/g, '').replace(/\r\n/g, '\n');
 const edited = rel => { try { return plain(execSync('git show "HEAD:' + rel + '"', { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] })) !== plain(fs.readFileSync(root + '/' + rel, 'utf8')); } catch (e) { return true; } };
 const old = {}; for (const m of fs.readFileSync(root + '/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) old[m[1]] = m[2];
 const changed = new Set(execSync('git status --porcelain', { cwd: root, encoding: 'utf8' }).split('\n').map(l => l.slice(3).trim().replace(/^"|"$/g, '')).filter(Boolean));

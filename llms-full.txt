@@ -1,7 +1,7 @@
 # GM Tools Hub: full page map
 > GM Tools Hub (https://gmtoolshub.com/) is an online platform providing accessible, practical and free digital tools and utilities to help users complete everyday online tasks efficiently. Operated by Gmd Khan Niazi (Ghulam Mohiuddin Khan Niazi), Lahore, Pakistan. Tools run in the browser. Rates, tax slabs and prices are estimates for general information, not professional advice.
 
-See also the short summary at https://gmtoolshub.com/llms.txt . This file lists 240 indexable pages, generated from the site files.
+See also the short summary at https://gmtoolshub.com/llms.txt . This file lists 230 indexable pages, generated from the site files.
 
 ## home (1)
 - [GM Tools Hub: Free Online Tools & Business Solutions](https://gmtoolshub.com/): Free online utilities, premium Excel business templates, embeddable calculators and business solutions from GM Tools Hub. Free tools need no account.
@@ -83,7 +83,7 @@ See also the short summary at https://gmtoolshub.com/llms.txt . This file lists 
 - [World Clock](https://gmtoolshub.com/tools/world-clock/): Free world clock: see the live time and date in 48 cities, the difference from your own time, and day or night. Your city list is saved in your browser.
 - [Zakat Calculator Pakistan](https://gmtoolshub.com/tools/zakat-calculator/): Free zakat calculator: enter today's gold and silver prices in tola or grams, add cash, savings and business stock, deduct debts and see zakat due at 2.5%.
 
-## blog (45)
+## blog (49)
 - [Blog & Insights](https://gmtoolshub.com/blog/): Articles on sales operations, FMCG management, KPI scorecards, Excel, minutes of meeting, resumes and digital transformation by Gmd Khan Niazi (Ghulam.
 - [How to Write an ATS-Friendly Resume Without Gaming the System](https://gmtoolshub.com/blog/ats-friendly-resume/): Practical advice on resume structure, keywords and formatting so applicant tracking systems and recruiters can both read your resume.
 - [How to Check Your Resume Against a Job Description for Free](https://gmtoolshub.com/blog/ats-resume-check-free/): A step-by-step way to compare your resume with a job advert, understand your ATS match score, and fix real keyword gaps without stuffing or exaggerating.
@@ -126,8 +126,12 @@ See also the short summary at https://gmtoolshub.com/llms.txt . This file lists 
 - [Sales Performance Dashboard: Which Measures to Use](https://gmtoolshub.com/blog/sales-performance-dashboard-measures/): Choose and read sales dashboard measures: achievement, pace, required daily sales, projection, outlet coverage, invoice value, lines and product mix.
 - [Sales Target Tracking: Using the Daily Run Rate Method | GM Tools](https://gmtoolshub.com/blog/sales-target-tracking/): Learn the daily run rate method for tracking sales targets: achievement, remaining target, required daily sales and projections, with simple examples.
 - [Primary vs Secondary Sales in FMCG: Why the Difference Matters](https://gmtoolshub.com/blog/secondary-vs-primary-sales-fmcg/): Understand primary, secondary and tertiary sales in FMCG distribution, why secondary sales data matters, and how to keep it accurate.
+- [Using AI Tools at Work: A Practical Safety Checklist](https://gmtoolshub.com/blog/use-ai-tools-at-work-safely/): How to write clear prompts, what not to paste into an AI tool, how to check the output before you use it, and a one-page checklist for office work.
 - [How to Build a Weighted KPI Scorecard That Teams Trust | GM Tools](https://gmtoolshub.com/blog/weighted-kpi-scorecard/): Step-by-step guidance on choosing KPIs, setting weights, handling lower-is-better metrics and avoiding common scorecard mistakes.
+- [How to Write a Professional Email That Gets a Reply](https://gmtoolshub.com/blog/write-a-professional-email/): A simple structure for work emails: subject line, opening, the ask, and closing, with before-and-after examples and a checklist you can reuse.
 - [How to Write a CV for Jobs in Pakistan That Gets Interviews](https://gmtoolshub.com/blog/write-cv-for-jobs-in-pakistan/): A practical guide to writing a clear one-to-two page CV for Pakistani employers: what to include, how to word achievements, and mistakes that cost interviews.
+- [How to Write Page Titles and Meta Descriptions](https://gmtoolshub.com/blog/write-meta-titles-and-descriptions/): A practical guide to writing title tags and meta descriptions for a small website: length, wording, common mistakes, and how to check them before you publish.
+- [XLOOKUP vs VLOOKUP vs INDEX MATCH in Excel](https://gmtoolshub.com/blog/xlookup-vs-vlookup-vs-index-match/): Which Excel lookup formula to use, with one small table solved three ways, the errors each one gives, and how to fix a #N/A result.
 - [How to Calculate Zakat: A Simple Guide for Pakistan | GM Tools](https://gmtoolshub.com/blog/zakat-calculation-guide/): A plain guide to calculating Zakat: what counts as zakatable wealth, the nisab threshold, the 2.5% rate and a worked example, with a free calculator.
 
 ## shop (24)
@@ -156,17 +160,6 @@ See also the short summary at https://gmtoolshub.com/llms.txt . This file lists 
 - [Student Study Planner](https://gmtoolshub.com/shop/student-study-planner/): An undated printable planner for students aged about 13 and over. Printable PDF, $3.99 or Rs 999.
 - [Team KPI Scorecard](https://gmtoolshub.com/shop/team-kpi-scorecard/): Score and rank a team on weighted performance measures, with a summary for review meetings. Excel workbook (.xlsx), $14.99 or Rs 3,999.
 
-## rates (9)
-- [Daily Exchange Rates in Pakistan (PKR)](https://gmtoolshub.com/rates/): Today's exchange rates in Pakistan: USD, GBP, EUR, AED, SAR, CAD, AUD and QAR to PKR with quick tables, history and a free converter. Updated 27 Nov 2026.
-- [AED to PKR Today: Dirham Rate in Pakistan](https://gmtoolshub.com/rates/aed-to-pkr/): Today's AED to PKR rate: 1 AED = 75.20 Pakistani rupees on 27 Nov 2026. Quick conversion table, PKR to AED, rate history and a free converter.
-- [AUD to PKR Today: Australian Dollar Rate](https://gmtoolshub.com/rates/aud-to-pkr/): Today's AUD to PKR rate: 1 AUD = 183.20 Pakistani rupees on 27 Nov 2026. Quick conversion table, PKR to AUD, rate history and a free converter.
-- [CAD to PKR Today: Canadian Dollar Rate](https://gmtoolshub.com/rates/cad-to-pkr/): Today's CAD to PKR rate: 1 CAD = 193.94 Pakistani rupees on 27 Nov 2026. Quick conversion table, PKR to CAD, rate history and a free converter.
-- [EUR to PKR Today: Euro Rate in Pakistan](https://gmtoolshub.com/rates/eur-to-pkr/): Today's EUR to PKR rate: 1 EUR = 303.06 Pakistani rupees on 27 Nov 2026. Quick conversion table, PKR to EUR, rate history and a free converter.
-- [GBP to PKR Today: Pound Rate in Pakistan](https://gmtoolshub.com/rates/gbp-to-pkr/): Today's GBP to PKR rate: 1 GBP = 361.95 Pakistani rupees on 27 Nov 2026. Quick conversion table, PKR to GBP, rate history and a free converter.
-- [QAR to PKR Today: Qatari Riyal Rate in Pakistan](https://gmtoolshub.com/rates/qar-to-pkr/): Today's QAR to PKR rate: 1 QAR = 75.87 Pakistani rupees on 27 Nov 2026. Quick conversion table, PKR to QAR, rate history and a free converter.
-- [SAR to PKR Today: Saudi Riyal Rate in Pakistan](https://gmtoolshub.com/rates/sar-to-pkr/): Today's SAR to PKR rate: 1 SAR = 73.65 Pakistani rupees on 27 Nov 2026. Quick conversion table, PKR to SAR, rate history and a free converter.
-- [USD to PKR Today: Dollar Rate in Pakistan](https://gmtoolshub.com/rates/usd-to-pkr/): Today's USD to PKR rate: 1 USD = 276.18 Pakistani rupees on 27 Nov 2026. Quick conversion table, PKR to USD, rate history and a free converter.
-
 ## solutions (9)
 - [Business Excel Dashboards and Reporting](https://gmtoolshub.com/solutions/): Excel dashboards, KPI scorecards, sales reporting and HR attendance systems for growing companies, delivered remotely with fixed-price quotes in US dollars.
 - [Excel Dashboard Design Services](https://gmtoolshub.com/solutions/business-dashboards/): Excel dashboard design for sales, distribution, stock and team measures. Clear definitions, one-page layout, fixed packages from $99 and written quotes.
@@ -187,14 +180,6 @@ See also the short summary at https://gmtoolshub.com/llms.txt . This file lists 
 - [JavaScript and the page: build a to-do list](https://gmtoolshub.com/academy/javascript-dom/): Create elements, handle clicks and toggle classes to build a working to-do list.
 - [Prompt writing: get better answers from AI assistants | GM Tools](https://gmtoolshub.com/academy/prompt-writing-for-work/): A simple, reliable structure for writing prompts: role, task, context, format and checks.
 
-## gm-embed (6)
-- [GM Embed: Add Calculators and Tools to Your Website](https://gmtoolshub.com/gm-embed/): Embed professional online calculators and productivity tools into your website with GM Embed. Easy integration, responsive widgets and planned commercial licensing.
-- [GM Embed Documentation: Install, Customise, Secure](https://gmtoolshub.com/gm-embed/docs/): How to choose a widget, generate and install embed code, customise it, plus WordPress, Blogger, React, troubleshooting, security, privacy and licensing notes.
-- [GM Embed Generator: Customise and Copy Embed Code](https://gmtoolshub.com/gm-embed/generator/): Choose a widget, set theme, colours, radius and size, preview it live and copy the iframe or script embed code for your website.
-- [GM Embed Pricing and Plans (Free, Pro, Agency)](https://gmtoolshub.com/gm-embed/pricing/): GM Embed plans: Free is available now. Pro and Agency are planned and not for sale yet. See what each plan includes and join the waiting list.
-- [GM Embed Support, Enquiries and Waiting List](https://gmtoolshub.com/gm-embed/support/): Get help installing a GM Embed widget, ask about commercial licensing or agency use, or join the Pro and Agency waiting list.
-- [GM Embed Widgets: Embeddable Calculators](https://gmtoolshub.com/gm-embed/widgets/): Browse tested embeddable calculators: salary tax, zakat, loan EMI, gold rates, land area, percentage, BMI and more. Search, preview and get the embed code.
-
 ## learn (6)
 - [Learn & Grow: English, Quizzes, Career Skills](https://gmtoolshub.com/learn/): Free learning for everyone: English vocabulary and grammar, general knowledge quizzes, computer basics, interview practice.
 - [Computer Basics for Beginners](https://gmtoolshub.com/learn/computer-basics/): Learn computer basics in plain language: hardware and software, files, strong passwords, email, backups, shortcuts and spotting phishing.
@@ -203,16 +188,13 @@ See also the short summary at https://gmtoolshub.com/llms.txt . This file lists 
 - [English Grammar Practice](https://gmtoolshub.com/learn/grammar/): Practise English grammar with 29 questions on tenses, articles, prepositions, punctuation and word choice. Each answer includes a clear explanation.
 - [English Vocabulary Practice](https://gmtoolshub.com/learn/vocabulary/): Learn 36 useful English words with clear meanings and example sentences. Study flashcards by level, then take a word quiz. Free, no sign-up.
 
-## gold-rate (5)
-- [Gold Rate in Pakistan Today: Tola Price 24K, 22K](https://gmtoolshub.com/gold-rate/): Gold rate in Pakistan today (estimate): 24K Rs 3,78,677 per tola, 22K Rs 3,47,121 on 27 Nov 2026. Price by karat, history and calculator.
-- [18 Karat Gold Rate in Pakistan Today per Tola](https://gmtoolshub.com/gold-rate/18-karat/): Estimated 18 karat gold rate in Pakistan: Rs 2,84,008 per tola, Rs 2,43,495 per 10 g (27 Nov 2026). Price by weight, history and calculator.
-- [21 Karat Gold Rate in Pakistan Today per Tola](https://gmtoolshub.com/gold-rate/21-karat/): Estimated 21 karat gold rate in Pakistan: Rs 3,31,342 per tola, Rs 2,84,078 per 10 g (27 Nov 2026). Price by weight, history and calculator.
-- [22 Karat Gold Rate in Pakistan Today per Tola](https://gmtoolshub.com/gold-rate/22-karat/): Estimated 22 karat gold rate in Pakistan: Rs 3,47,121 per tola, Rs 2,97,605 per 10 g (27 Nov 2026). Price by weight, history and calculator.
-- [24 Karat Gold Rate in Pakistan Today per Tola](https://gmtoolshub.com/gold-rate/24-karat/): Estimated 24 karat gold rate in Pakistan: Rs 3,78,677 per tola, Rs 3,24,660 per 10 g (27 Nov 2026). Price by weight, history and calculator.
-
 ## about (2)
 - [About Us – Our Mission and Tools](https://gmtoolshub.com/about/): GM builds free, privacy-friendly online tools and GM HCM software for growing companies. Learn about our mission, vision and commitment to users.
 - [Gmd Khan Niazi – Professional Biography](https://gmtoolshub.com/about/founder/): Biography, career timeline and working approach of Gmd Khan Niazi (Ghulam Mohiuddin Khan Niazi): Project Manager and Sales Operations professional in FMCG and.
+
+## gm-embed (2)
+- [GM Embed: Add Calculators and Tools to Your Website](https://gmtoolshub.com/gm-embed/): Embed professional online calculators and productivity tools into your website with GM Embed. Easy integration, responsive widgets and planned commercial licensing.
+- [GM Embed Documentation: Install, Customise, Secure](https://gmtoolshub.com/gm-embed/docs/): How to choose a widget, generate and install embed code, customise it, plus WordPress, Blogger, React, troubleshooting, security, privacy and licensing notes.
 
 ## growth (2)
 - [Professional Growth Hub](https://gmtoolshub.com/growth/): Practical career guidance, communication tips, leadership and management advice and workplace productivity habits, plus free interview practice.
@@ -271,6 +253,9 @@ See also the short summary at https://gmtoolshub.com/llms.txt . This file lists 
 ## disclaimer (1)
 - [Disclaimer](https://gmtoolshub.com/disclaimer/): Disclaimer for the calculators, career tools and articles on the website of Gmd Khan Niazi (Ghulam Mohiuddin Khan Niazi).
 
+## editorial-policy (1)
+- [Editorial Policy and Standards](https://gmtoolshub.com/editorial-policy/): How GM Tools Hub plans, writes, checks, updates and corrects its guides and tools, including sources, AI use, advertising independence and corrections.
+
 ## electricity (1)
 - [Electricity Units Used by Home Appliances](https://gmtoolshub.com/electricity/): Typical electricity units per hour and per month for AC, fan, fridge, iron, water pump, geyser, LED bulb and other home appliances in Pakistan.
 
@@ -286,8 +271,14 @@ See also the short summary at https://gmtoolshub.com/llms.txt . This file lists 
 ## get-expert-help (1)
 - [Get Help from a Tax, Accounting or Web Professional](https://gmtoolshub.com/get-expert-help/): Need a tax return filed, books set up, zakat guidance or a small website? Send a free request and we will point you to a suitable independent professional.
 
+## gold-rate (1)
+- [Gold Rate in Pakistan Today: Tola Price 24K, 22K](https://gmtoolshub.com/gold-rate/): Gold rate in Pakistan today (estimate): 24K Rs 3,75,259 per tola, 22K Rs 3,43,987 on 2 Dec 2026. Price by karat, history and calculator.
+
 ## inspiration (1)
 - [Daily Inspiration](https://gmtoolshub.com/inspiration/): A new thought, productivity tip, positive message and success lesson every day. Copy or save the thoughts you like. Free and private.
+
+## knowledge-hub (1)
+- [GM Knowledge Hub: Guides and Free Tools](https://gmtoolshub.com/knowledge-hub/): Practical guides on Excel, careers, AI and productivity, small business and website basics, each linked to a free browser tool.
 
 ## loan-emi (1)
 - [Loan EMI by Amount: Monthly Installment Tables](https://gmtoolshub.com/loan-emi/): Monthly installment and total interest tables for loans from Rs 100,000 to Rs 10,000,000 at 10% to 24% over 12 to 60 months.
@@ -309,6 +300,9 @@ See also the short summary at https://gmtoolshub.com/llms.txt . This file lists 
 
 ## privacy-policy (1)
 - [Privacy Policy](https://gmtoolshub.com/privacy-policy/): Privacy Policy for the website and free online tools of Gmd Khan Niazi (Ghulam Mohiuddin Khan Niazi): what data is processed, cookies.
+
+## rates (1)
+- [Daily Exchange Rates in Pakistan (PKR)](https://gmtoolshub.com/rates/): Today's exchange rates in Pakistan: USD, GBP, EUR, AED, SAR, CAD, AUD and QAR to PKR with quick tables, history and a free converter. Updated 2 Dec 2026.
 
 ## rates-data (1)
 - [Pakistan Gold, Silver & Exchange Rate Data (JSON)](https://gmtoolshub.com/rates-data/): Free daily JSON data for Pakistan gold per tola, silver per tola and PKR exchange rates (USD, GBP, EUR, AED, SAR, CAD, AUD, QAR). Fields, examples and terms of use.
@@ -341,7 +335,7 @@ See also the short summary at https://gmtoolshub.com/llms.txt . This file lists 
 - [Hire Me](https://gmtoolshub.com/services/): Hire Gmd Khan Niazi (Ghulam Mohiuddin Khan Niazi) for resume writing, Excel dashboards, KPI scorecards and sales operations support, in Pakistan and abroad.
 
 ## silver-rate (1)
-- [Silver Rate in Pakistan Today: Chandi Price per Tola](https://gmtoolshub.com/silver-rate/): Estimated silver rate in Pakistan today: Rs 4,556 per tola, Rs 3,906 per 10 g (27 Nov 2026). Price by weight, history and calculator.
+- [Silver Rate in Pakistan Today: Chandi Price per Tola](https://gmtoolshub.com/silver-rate/): Estimated silver rate in Pakistan today: Rs 4,537 per tola, Rs 3,890 per 10 g (2 Dec 2026). Price by weight, history and calculator.
 
 ## spreadsheet-checker (1)
 - [Spreadsheet Checker for Excel and CSV](https://gmtoolshub.com/spreadsheet-checker/): Free check of an Excel or CSV sales sheet for repeated rows, missing values, wrong totals, mixed dates and spelling variations. Your file is not uploaded.
