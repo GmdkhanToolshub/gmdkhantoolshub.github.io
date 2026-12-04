@@ -3,7 +3,7 @@
 import html, json, re
 
 ROOT = 'D:/GM_Claude/'
-STD, SCH = 272.25, 225.0
+STD, MID, SCH = 272.25, 250.0, 225.0
 
 
 def n(v, d=2):
@@ -26,6 +26,7 @@ def converter(label_from, label_to, op, start):
             f'<input id="in" type="number" min="0" step="any" value="{start}" inputmode="decimal"><span>{label_from.lower()} =</span>'
             f'<output id="out" aria-live="polite"></output><span>{label_to.lower()}</span></form>'
             '<p class="small muted"><label for="mm">Marla size:</label> <select id="mm"><option value="272.25">272.25 sq ft (standard)</option>'
+            '<option value="250">250 sq ft (used in some places)</option>'
             '<option value="225">225 sq ft (many housing schemes)</option></select></p>'
             '<script>(function(){var i=document.getElementById("in"),o=document.getElementById("out"),m=document.getElementById("mm");'
             'function r(){var x=parseFloat(i.value),s=parseFloat(m.value);o.textContent=isNaN(x)||x<0?"-":(x' + op +
@@ -35,8 +36,8 @@ def converter(label_from, label_to, op, start):
 SQFT = [450, 500, 750, 900, 1000, 1125, 1200, 1500, 1800, 2000, 2500, 3000, 4500, 5445]
 MARLA = [1, 2, 3, 4, 5, 7, 8, 10, 12, 15, 20, 40]
 PLOTS = [(25, 45), (30, 60), (35, 65), (40, 80), (50, 90)]
-PLOT_TABLE = table(['Length × width (feet)', 'Square feet', 'Marla at 272.25', 'Marla at 225'],
-                   [[f'{a} × {b}', n(a * b), n(a * b / STD), n(a * b / SCH)] for a, b in PLOTS])
+PLOT_TABLE = table(['Length × width (feet)', 'Square feet', 'Marla at 272.25', 'Marla at 250', 'Marla at 225'],
+                   [[f'{a} × {b}', n(a * b), n(a * b / STD), n(a * b / MID), n(a * b / SCH)] for a, b in PLOTS])
 CHECK = ('<p>A plot name such as “5 marla” does not tell you the area until you know the marla size.</p><ol>'
          '<li>Read the marla size or the dimensions on the allotment letter, registry or fard.</li>'
          '<li>Multiply length by width to get the area in square feet.</li>'
@@ -46,13 +47,13 @@ PAGES = {
     'square-feet-to-marla': {
         'title': 'Square Feet to Marla: Chart for 450 to 5,445 sq ft | GM Tools Hub',
         'desc': 'Square feet to marla at both 272.25 and 225 sq ft: 1,500 sq ft is 5.51 or 6.67 marla. Converter, full chart and plot size examples.',
-        'lead': 'Divide square feet by the size of one marla: 272.25 sq ft (standard) or 225 sq ft (many housing schemes).',
+        'lead': 'Divide square feet by the size of one marla: 272.25 sq ft (standard), 250 sq ft (some places) or 225 sq ft (many housing schemes).',
         'toc': [('s-convert', 'Convert square feet to marla'), ('s-chart', 'Square feet to marla chart'), ('s-plots', 'From plot length and width'), ('s-check', 'Check the marla size'), ('s-faq', 'Common questions')],
         'body': lambda: (
             section('s-convert', 'Convert square feet to marla', converter('Square feet', 'Marla', '/', 1500)
                     + '<p>Formula: <strong>Marla = square feet ÷ marla size</strong>. Example: 2,000 ÷ 272.25 = 7.35 marla, while 2,000 ÷ 225 = 8.89 marla.</p>')
-            + section('s-chart', 'Square feet to marla chart', table(['Square feet', 'Marla at 272.25', 'Marla at 225', 'Square yards'],
-                      [[n(v), n(v / STD), n(v / SCH), n(v / 9)] for v in SQFT]) + '<p class="small muted">Figures are rounded to two decimal places.</p>', True)
+            + section('s-chart', 'Square feet to marla chart', table(['Square feet', 'Marla at 272.25', 'Marla at 250', 'Marla at 225', 'Square yards'],
+                      [[n(v), n(v / STD), n(v / MID), n(v / SCH), n(v / 9)] for v in SQFT]) + '<p class="small muted">Figures are rounded to two decimal places.</p>', True)
             + section('s-plots', 'From plot length and width', '<p>Multiply length by width, then divide by the marla size. These are arithmetic examples; measure your own plot.</p>' + PLOT_TABLE
                       + '<p>For other dimensions, use the <a href="../../tools/land-area-converter/">Marla &amp; Kanal Converter</a>.</p>')
             + section('s-check', 'Check the marla size', CHECK + '<p>Read more: <a href="../../blog/marla-kanal-and-square-feet-explained/">Marla, kanal and square feet explained</a>. Going the other way: <a href="../marla-to-square-feet/">marla to square feet</a>.</p>', True)),
@@ -63,13 +64,13 @@ PAGES = {
     'marla-to-square-feet': {
         'title': 'Marla to Square Feet: Chart for 1 to 40 Marla | GM Tools Hub',
         'desc': 'Marla to square feet at both 272.25 and 225 sq ft: 5 marla is 1,361.25 or 1,125 sq ft. Converter, chart in square yards and metres.',
-        'lead': 'One marla is 272.25 sq ft by the standard measure, and 225 sq ft in many housing schemes.',
+        'lead': 'One marla is 272.25 sq ft by the standard measure, 225 sq ft in many housing schemes and 250 sq ft in some places.',
         'toc': [('s-convert', 'Convert marla to square feet'), ('s-chart', 'Marla to square feet chart'), ('s-plots', 'Plot dimensions and marla'), ('s-check', 'Check the marla size'), ('s-faq', 'Common questions')],
         'body': lambda: (
             section('s-convert', 'Convert marla to square feet', converter('Marla', 'Square feet', '*', 5)
-                    + '<p>Formula: <strong>Square feet = marla × marla size</strong>. One kanal is 20 marla: 5,445 sq ft at 272.25, or 4,500 sq ft at 225.</p>')
-            + section('s-chart', 'Marla to square feet chart', table(['Marla', 'Sq ft at 272.25', 'Sq ft at 225', 'Sq yards at 272.25', 'Sq metres at 272.25'],
-                      [[n(v), n(v * STD), n(v * SCH), n(v * STD / 9), n(v * STD * 0.09290304)] for v in MARLA]) + '<p class="small muted">Figures are rounded to two decimal places. 20 marla is 1 kanal.</p>', True)
+                    + '<p>Formula: <strong>Square feet = marla × marla size</strong>. One kanal is 20 marla: 5,445 sq ft at 272.25, 5,000 sq ft at 250, or 4,500 sq ft at 225.</p>')
+            + section('s-chart', 'Marla to square feet chart', table(['Marla', 'Sq ft at 272.25', 'Sq ft at 250', 'Sq ft at 225', 'Sq yards at 272.25', 'Sq metres at 272.25'],
+                      [[n(v), n(v * STD), n(v * MID), n(v * SCH), n(v * STD / 9), n(v * STD * 0.09290304)] for v in MARLA]) + '<p class="small muted">Figures are rounded to two decimal places. 20 marla is 1 kanal.</p>', True)
             + section('s-plots', 'Plot dimensions and marla', '<p>These arithmetic examples show how the same rectangle gives a different marla figure under each size.</p>' + PLOT_TABLE
                       + '<p>For other dimensions, use the <a href="../../tools/land-area-converter/">Marla &amp; Kanal Converter</a>.</p>')
             + section('s-check', 'Check the marla size', CHECK + '<p>Read more: <a href="../../blog/marla-kanal-and-square-feet-explained/">Marla, kanal and square feet explained</a>. Going the other way: <a href="../square-feet-to-marla/">square feet to marla</a>.</p>', True)),
