@@ -1,8 +1,8 @@
 /* Land area converter for Pakistan: marla, kanal, acre, square feet, square yard, square metre, murabba.
-   A marla is usually 272.25 sq ft (30.25 sq yd). Some housing schemes use 225 sq ft, so that is a choice. */
+   A marla is usually 272.25 sq ft (30.25 sq yd). Some housing schemes use 225 sq ft and some places 250 sq ft, so those are choices. */
 NiaziTools['land-area-converter'] = function (root, U) {
   var SQM = 10.7639104; // sq ft in one sq metre
-  var MARLA_OPTS = [{ value: '272.25', label: 'Standard marla: 272.25 sq ft (30.25 sq yd)' }, { value: '225', label: 'Housing-scheme marla: 225 sq ft (25 sq yd)' }];
+  var MARLA_OPTS = [{ value: '272.25', label: 'Standard marla: 272.25 sq ft (30.25 sq yd)' }, { value: '250', label: 'Marla used in some places: 250 sq ft (27.78 sq yd)' }, { value: '225', label: 'Housing-scheme marla: 225 sq ft (25 sq yd)' }];
   var inr = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
   function units(M) {
     return [
