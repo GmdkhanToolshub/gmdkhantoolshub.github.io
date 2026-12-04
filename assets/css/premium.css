@@ -735,3 +735,6 @@ main>.section>.container:not(.prose)>ol.steps-list~.callout{max-width:none!impor
 }
 @media print{.gmapp{display:none}}
 /* app-dock:end */
+/* phones: headings slide in without fading from invisible, so the text counts as shown straight away */
+@keyframes gm-slide{from{transform:translateY(14px)}}
+@media (max-width:760px){body:not([data-tab="kids"]) .page-hero>.container,body:not([data-tab="kids"]) main .hero>.container{animation-name:gm-slide}}

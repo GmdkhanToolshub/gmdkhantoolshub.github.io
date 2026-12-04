@@ -207,3 +207,6 @@ main details.faq[open]{box-shadow:var(--shadow)}
 .gm-toc a{display:block;padding:6px 10px;border-radius:9px;color:var(--text-soft);text-decoration:none;line-height:1.4;border-left:2px solid transparent}
 .gm-toc a:hover,.gm-toc a:focus-visible{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent)}
 @media (max-width:1020px){.gm-doc{grid-template-columns:minmax(0,1fr)}.gm-toc{display:none}}
+/* phones: the home hero slides in without fading, so its text is not delayed */
+@keyframes gm-slide{from{transform:translateY(14px)}}
+@media (max-width:760px){.v2-hero-grid>*{animation-name:gm-slide}}
