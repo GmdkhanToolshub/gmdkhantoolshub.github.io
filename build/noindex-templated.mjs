@@ -8,6 +8,8 @@ let n = 0, skipped = 0;
 for (const fam of FAMILIES) {
   for (const e of fs.readdirSync(root + fam, { withFileTypes: true })) {
     if (!e.isDirectory()) continue;
+    // the two main marla pages have their own content (build/improve-marla-pages.py) and stay listed
+    if (fam === 'convert' && /^(square-feet-to-marla|marla-to-square-feet)$/.test(e.name)) continue;
     const f = root + fam + '/' + e.name + '/index.html'; if (!fs.existsSync(f)) continue;
     let h = fs.readFileSync(f, 'utf8'); const o = h;
     if (/http-equiv=["']refresh/i.test(h)) { skipped++; continue; }
