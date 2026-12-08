@@ -1,0 +1,41 @@
+/* node build/test-claim-checker.js : rule tests on made-up data, including cases that must NOT be flagged. */
+const S = require('../assets/js/sheet-checker/core.js');
+const C = require('../assets/js/claim-checker/core.js');
+let pass = 0, fail = 0;
+function eq(name, got, want) { if (JSON.stringify(got) === JSON.stringify(want)) pass++; else { fail++; console.log('FAIL', name, 'got', JSON.stringify(got), 'want', JSON.stringify(want)); } }
+const sales = 'Invoice No,Item,Qty,Amount\nINV-1,Tea 200g,10,5000\nINV-1,Sugar 1kg,20,3000\nINV-2,Rice 5kg,5,6000\n';
+const run = (claims, o, s) => C.analyse(S.parseCsv(claims), S.parseCsv(s || sales), o);
+const head = 'Invoice No,Item,Qty,Claim Amount\n';
+const types = r => r.findings.map(f => f.type + ':' + f.row);
+
+let r = run(head + 'INV-1,Tea 200g,2,400\nINV-2,Rice 5kg,1,600\n');
+eq('clean claims', types(r), []);
+eq('clean totals', [r.claimCount, r.salesCount, r.claimed, r.flaggedRows, r.flaggedAmount], [2, 3, 1000, 0, 0]);
+eq('invoice not found', types(run(head + 'INV-9,Tea 200g,1,100\n')), ['notfound:2']);
+eq('missing invoice', types(run(head + ',Tea 200g,1,100\n')), ['noinvoice:2']);
+eq('exact repeat', types(run(head + 'INV-1,Tea 200g,2,400\nINV-1,Tea 200g,2,400\n')), ['duplicate:3']);
+eq('different amount is not a repeat', types(run(head + 'INV-1,Tea 200g,2,400\nINV-1,Tea 200g,2,300\n')), []);
+eq('item not on invoice', types(run(head + 'INV-2,Tea 200g,1,100\n')), ['noitem:2']);
+eq('quantity over in one row', types(run(head + 'INV-2,Rice 5kg,6,100\n')), ['qty:2']);
+eq('quantity over across rows', types(run(head + 'INV-2,Rice 5kg,3,100\nINV-2,Rice 5kg,3,200\n')), ['qty:3']);
+eq('full quantity allowed', types(run(head + 'INV-2,Rice 5kg,5,100\n')), []);
+eq('value over invoice', types(run(head + 'INV-2,Rice 5kg,1,6001\n')), ['value:2']);
+eq('value exactly at invoice', types(run(head + 'INV-2,Rice 5kg,1,6000\n')), []);
+eq('value over a 10 percent limit', types(run(head + 'INV-2,Rice 5kg,1,601\n', { limit: 10 })), ['value:2']);
+eq('value at a 10 percent limit', types(run(head + 'INV-2,Rice 5kg,1,600\n', { limit: 10 })), []);
+eq('unreadable amount', types(run(head + 'INV-1,Tea 200g,1,abc\n')), ['amount:2']);
+eq('negative amount', types(run(head + 'INV-1,Tea 200g,1,-5\n')), ['amount:2']);
+eq('spacing and case still match', types(run(head + ' inv-1 ,TEA 200G,1,"Rs 100"\n')), []);
+eq('5kg is not 2kg', types(run(head + 'INV-2,Rice 2kg,1,100\n')), ['noitem:2']);
+r = run(head + 'INV-9,Tea 200g,1,100\nINV-1,Tea 200g,1,50\n');
+eq('flagged amount counts flagged rows only', [r.flaggedRows, r.flaggedAmount, r.claimed], [1, 100, 150]);
+let refused = false; try { run(head + 'INV-1,Tea 200g,1,1\n', {}, '1,2\n3,4\n'); } catch (e) { refused = true; } eq('sales sheet without headings is refused', refused, true);
+r = run('Invoice No,Claim Amount\nINV-1,100\n', {}, 'Invoice No,Date\nINV-1,2026-01-01\n');
+eq('without item, quantity or value', [r.ready, r.findings.length, r.notes.length], [true, 0, 3]);
+r = run('Name,City\nA,B\n');
+eq('columns not found asks to choose', [r.ready, r.findings.length], [false, 0]);
+r = run(head + 'INV-1,Tea 200g,1,100\n', {}, 'Invoice No,Item,Qty,Amount\nINV-1,Tea 200g,10,n/a\n');
+eq('unreadable sales value skips the value check', [types(r), r.notes.length], [[], 1]);
+let threw = false; try { run(head + 'INV-1,Tea 200g,1,1\n', { limit: 0 }); } catch (e) { threw = true; } eq('zero limit refused', threw, true);
+console.log(`passed ${pass}, failed ${fail}`);
+process.exit(fail ? 1 : 0);
