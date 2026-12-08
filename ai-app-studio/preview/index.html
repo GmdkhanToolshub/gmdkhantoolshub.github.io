@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Project preview | GM AI App Studio</title>
+<style>html,body{margin:0;height:100%;font-family:system-ui,sans-serif}iframe{width:100%;height:100%;border:0}p{padding:24px}</style>
+</head>
+<body>
+<script src="../../assets/js/studio/core.js?v=d74c9e52"></script>
+<script>
+(function () {
+  var p = null;
+  try { p = (JSON.parse(localStorage.getItem('niazi.studio.projects')) || []).filter(function (x) { return x.id === decodeURIComponent(location.hash.slice(1)); })[0]; } catch (e) {}
+  if (!p) { var t = document.createElement('p'); t.textContent = 'This project is not saved in this browser. Go back to the studio and open it again.'; document.body.appendChild(t); return; }
+  var f = document.createElement('iframe'); f.title = p.name; f.setAttribute('sandbox', Studio.SANDBOX); f.srcdoc = Studio.assemble(p.files, true); document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>

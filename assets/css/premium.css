@@ -738,3 +738,6 @@ main>.section>.container:not(.prose)>ol.steps-list~.callout{max-width:none!impor
 /* phones: headings slide in without fading from invisible, so the text counts as shown straight away */
 @keyframes gm-slide{from{transform:translateY(14px)}}
 @media (max-width:760px){body:not([data-tab="kids"]) .page-hero>.container,body:not([data-tab="kids"]) main .hero>.container{animation-name:gm-slide}}
+
+/* room for the ninth menu item, AI App Studio */
+@media (min-width:1101px){.site-header .nav-links .nav-link{padding-left:9px;padding-right:9px}.site-header .nav-links{gap:2px}}
