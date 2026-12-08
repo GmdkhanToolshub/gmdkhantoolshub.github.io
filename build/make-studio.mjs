@@ -24,32 +24,60 @@ const faqs = [
 const options = list => list.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
 const chip = (attr, value, text) => `<button type="button" class="st-btn st-chip" ${attr}="${esc(value)}">${text}</button>`;
 
+const ico = d => `<svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;
+const I = {
+  play: ico('<path d="M7 5l12 7-12 7z"/>'), plus: ico('<path d="M12 5v14M5 12h14"/>'), spark: ico('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>'),
+  desk: ico('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'), tab: ico('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/>'), phone: ico('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'),
+  run: ico('<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>'), out: ico('<path d="M14 4h6v6M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>'), zip: ico('<path d="M12 3v12M7 11l5 5 5-5M5 21h14"/>')
+};
+const stat = (id, label, value) => `<div class="st-stat"><span>${label}</span><b id="${id}">${value}</b></div>`;
+const step = (n, h, t) => `<li><i>${n}</i><div><b>${h}</b><span>${t}</span></div></li>`;
+const plan = (cls, name, big, items) => `<div class="st-plan ${cls}"><h3>${name}</h3><p class="st-big">${big}</p><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+
 const main = `<div class="st">
 <div class="st-wrap">
-<header class="st-hero"><nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">AI App Studio</li></ol></nav><h1>GM AI Software <b>&amp; App Studio</b></h1><p class="muted">Describe your idea. Generate your software. Preview. Customize. Launch.</p></header>
-<section class="st-glass" aria-label="Prompt builder"><label for="st-prompt">Describe the application you want</label><textarea id="st-prompt" rows="4" maxlength="4000" placeholder="For example: a stock app for my shop with low-stock warnings"></textarea>
-<div class="st-row" style="margin-top:8px">${EXAMPLES.map(([t, p]) => chip('data-example', p, t)).join('')}</div>
-<div class="st-selects"><div><label for="st-category">Application type</label><select id="st-category">${options(CATEGORIES)}</select></div><div><label for="st-framework">Framework</label><select id="st-framework"><option>HTML, CSS and JavaScript</option></select></div><div><label for="st-design">Design preference</label><select id="st-design">${options(DESIGNS)}</select></div></div>
-<div class="st-row"><button type="button" class="st-btn gold big" id="st-generate" disabled>Generate Application</button><button type="button" class="st-btn" id="st-blank">New blank project</button><span class="muted" id="st-usage"></span></div>
-<p class="st-note" id="st-ainote" hidden></p><div class="st-progress" id="st-progress" hidden></div><p class="st-status" id="st-status" role="status" aria-live="polite"></p>
-<noscript><p class="st-note">The studio needs JavaScript.</p></noscript></section>
+<header class="st-hero">
+<div><nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">AI App Studio</li></ol></nav>
+<p class="st-kicker">${I.spark} GM Software Studio</p>
+<h1>GM AI Software <b>&amp; App Studio</b></h1>
+<p class="st-lead">Open a working business app, change its code, preview it on any screen size and take the files with you. AI generation from a description is coming.</p>
+<div class="st-row"><button type="button" class="st-btn gold big" id="st-hero-demo">${I.play} Try a live demo app</button><button type="button" class="st-btn big" id="st-blank">${I.plus} New blank project</button></div>
+<ul class="st-facts"><li>No sign-up for demos and editing</li><li>Projects stay in your browser</li><li>Download as ZIP</li></ul></div>
+<div class="st-art" aria-hidden="true"><div class="st-win"><div class="st-winbar"><i></i><i></i><i></i><span>preview</span></div><div class="st-winbody"><div class="st-mkpi"><i></i><i></i><i></i></div><div class="st-mbars"><i style="height:42%"></i><i style="height:68%"></i><i style="height:55%"></i><i style="height:84%"></i><i style="height:63%"></i><i style="height:96%"></i></div><div class="st-mrows"><i></i><i></i><i></i></div></div></div><div class="st-code-chip"><span>&lt;app&gt;</span><em></em><em></em><em></em></div></div>
+</header>
 
+<div class="st-stats">${stat('st-s-demos', 'Demo apps', '6')}${stat('st-s-projects', 'Your projects', '0')}${stat('st-s-versions', 'Saved versions', '0')}${stat('st-s-ai', 'AI generation', 'Coming soon')}</div>
+<nav class="st-jump" aria-label="On this page"><a href="#st-demos-sec">Demo apps</a><a href="#st-workspace">Workspace</a><a href="#st-builder">AI builder</a><a href="#st-mine">My Projects</a><a href="#st-faq">Questions</a></nav>
+
+<section id="st-demos-sec" aria-labelledby="st-h-demos"><div class="st-head"><h2 id="st-h-demos">Start from a working app</h2><p class="muted">Six demonstrations with made-up data. Opening one uses no AI generations.</p></div><div class="st-cards st-gallery" id="st-demos"></div></section>
+
+<section aria-label="Workspace">
+<div class="st-head"><h2>Workspace</h2><p class="st-status" id="st-status" role="status" aria-live="polite"></p></div>
 <div class="st-tabs" role="group" aria-label="Workspace panel"><button type="button" class="st-btn" data-show="chat" aria-pressed="false">Requests</button><button type="button" class="st-btn" data-show="preview" aria-pressed="true">Preview</button><button type="button" class="st-btn" data-show="code" aria-pressed="false">Code</button></div>
-<section class="st-space" id="st-workspace" data-panel="preview" aria-label="Workspace">
-<div class="st-panel st-chatpanel"><h2>Requests and build steps</h2><ul id="st-chat" aria-live="polite"></ul><label for="st-instruction">Change the open project</label><textarea id="st-instruction" rows="3" maxlength="4000" placeholder="Say what to change"></textarea><div class="st-row">${EDITS.map(e => chip('data-instruction', e, e.replace(' screen that explains it needs a server', ''))).join('')}</div><button type="button" class="st-btn gold" id="st-edit" disabled>Apply with AI</button></div>
+<div class="st-shell"><div class="st-titlebar"><span class="st-dots" aria-hidden="true"><i></i><i></i><i></i></span><b id="st-name">No project open</b><span class="st-tag" id="st-badge"></span><span class="st-state" id="st-state">No preview</span></div>
+<div class="st-space" id="st-workspace" data-panel="preview">
+<div class="st-panel st-chatpanel"><h3>Requests and build steps</h3><ul id="st-chat" aria-live="polite"></ul><label for="st-instruction">Change the open project</label><textarea id="st-instruction" rows="3" maxlength="4000" placeholder="Say what to change"></textarea><div class="st-row">${EDITS.map(e => chip('data-instruction', e, e.replace(' screen that explains it needs a server', ''))).join('')}</div><button type="button" class="st-btn gold" id="st-edit" disabled>${I.spark} Apply with AI</button></div>
 <button type="button" class="st-split" id="st-split-left" aria-label="Resize requests panel with left and right arrows"></button>
-<div class="st-panel st-previewpanel"><div class="st-row" style="justify-content:space-between"><h2 id="st-name">No project open</h2><span class="st-tag" id="st-badge"></span></div>
-<div class="st-row" role="group" aria-label="Preview size"><button type="button" class="st-btn" data-device="desktop" aria-pressed="true">Desktop</button><button type="button" class="st-btn" data-device="tablet" aria-pressed="false">Tablet</button><button type="button" class="st-btn" data-device="mobile" aria-pressed="false">Mobile</button><button type="button" class="st-btn" id="st-refresh">Refresh preview</button><button type="button" class="st-btn" id="st-newtab">Open in new tab</button><span class="muted" id="st-state">No preview</span></div>
-<div class="st-stage" id="st-stage" data-device="desktop"><iframe id="st-frame" title="Application preview" sandbox="allow-scripts allow-forms allow-modals allow-downloads"></iframe></div>
+<div class="st-panel st-previewpanel">
+<div class="st-toolbar"><div class="st-seg" role="group" aria-label="Preview size"><button type="button" class="st-btn" data-device="desktop" aria-pressed="true" title="Desktop">${I.desk}<span>Desktop</span></button><button type="button" class="st-btn" data-device="tablet" aria-pressed="false" title="Tablet">${I.tab}<span>Tablet</span></button><button type="button" class="st-btn" data-device="mobile" aria-pressed="false" title="Mobile">${I.phone}<span>Mobile</span></button></div><div class="st-row"><button type="button" class="st-btn" id="st-refresh">${I.run} Refresh</button><button type="button" class="st-btn" id="st-newtab">${I.out} New tab</button></div></div>
+<div class="st-stage" id="st-stage" data-device="desktop"><iframe id="st-frame" title="Application preview" sandbox="allow-scripts allow-forms allow-modals allow-downloads"></iframe><div class="st-empty" id="st-empty"><b>Nothing open yet</b><span>Pick a demo app above, or start a blank project.</span></div></div>
 <div class="st-errwrap" id="st-errwrap" hidden><div class="st-row" style="justify-content:space-between"><b>Preview errors</b><button type="button" class="st-btn" id="st-fix">Ask AI to fix</button></div><ul id="st-errors"></ul></div></div>
 <button type="button" class="st-split" id="st-split-right" aria-label="Resize code panel with left and right arrows"></button>
-<div class="st-panel st-codepanel"><h2>Project files</h2><div id="st-files" role="group" aria-label="Files"></div><textarea id="st-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code"></textarea><div class="st-row"><button type="button" class="st-btn gold" id="st-apply">Save and run</button><button type="button" class="st-btn" id="st-zip">Download ZIP</button><button type="button" class="st-btn" id="st-onefile">This file</button><button type="button" class="st-btn" id="st-single">Single HTML</button></div><details><summary>Version history</summary><ul id="st-versions"></ul></details></div>
-</section>
+<div class="st-panel st-codepanel"><h3>Project files</h3><div id="st-files" role="group" aria-label="Files"></div><textarea id="st-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code"></textarea><div class="st-actions"><button type="button" class="st-btn gold" id="st-apply">${I.play} Save and run</button><button type="button" class="st-btn" id="st-zip">${I.zip} ZIP</button><button type="button" class="st-btn" id="st-onefile">This file</button><button type="button" class="st-btn" id="st-single">Single HTML</button></div><details><summary>Version history</summary><ul id="st-versions"></ul></details></div>
+</div></div></section>
 
-<section aria-labelledby="st-h-demos"><h2 id="st-h-demos">Demonstration applications</h2><p class="muted">Made-up data. Opening one uses no AI generations.</p><div class="st-cards" id="st-demos"></div></section>
-<section aria-labelledby="st-h-mine"><h2 id="st-h-mine">My Projects</h2><p class="muted">Saved in this browser on this device only.</p><div class="st-cards" id="st-library"></div></section>
-<section aria-labelledby="st-h-plans"><h2 id="st-h-plans">Planned AI generation allowances</h2><p class="muted">These apply once AI generation is switched on. The server counts them; the browser cannot change them. No payment is taken and no price has been set.</p><div class="st-plans"><div class="st-glass"><h3>Free</h3><p>3 AI generations per calendar month for signed-in members with a verified email.</p></div><div class="st-glass"><h3>Premium</h3><p>100 AI generations per month for members approved by the site owner.</p></div></div></section>
-<section class="st-glass"><h2>Questions</h2>${faqHtml(faqs)}</section>
+<section class="st-glass st-builder" id="st-builder" aria-labelledby="st-h-ai"><div class="st-head"><h2 id="st-h-ai">${I.spark} AI app builder</h2><span class="st-tag" id="st-aitag">Coming soon</span></div>
+<ol class="st-steps">${step(1, 'Describe', 'Say what your business needs')}${step(2, 'Generate', 'The server builds the files')}${step(3, 'Preview and change', 'Check it, then ask for edits')}</ol>
+<label for="st-prompt">Describe the application you want</label><textarea id="st-prompt" rows="3" maxlength="4000" placeholder="For example: a stock app for my shop with low-stock warnings"></textarea>
+<div class="st-row" style="margin-top:8px">${EXAMPLES.map(([t, p]) => chip('data-example', p, t)).join('')}</div>
+<div class="st-selects"><div><label for="st-category">Application type</label><select id="st-category">${options(CATEGORIES)}</select></div><div><label for="st-framework">Framework</label><select id="st-framework"><option>HTML, CSS and JavaScript</option></select></div><div><label for="st-design">Design preference</label><select id="st-design">${options(DESIGNS)}</select></div></div>
+<div class="st-row"><button type="button" class="st-btn gold big" id="st-generate" disabled>${I.spark} Generate Application</button><span class="muted" id="st-usage"></span></div>
+<p class="st-note" id="st-ainote" hidden></p><div class="st-progress" id="st-progress" hidden></div>
+<noscript><p class="st-note">The studio needs JavaScript.</p></noscript></section>
+
+<section id="st-mine" aria-labelledby="st-h-mine"><div class="st-head"><h2 id="st-h-mine">My Projects</h2><p class="muted">Saved in this browser on this device only.</p></div><div class="st-cards" id="st-library"></div></section>
+<section aria-labelledby="st-h-plans"><div class="st-head"><h2 id="st-h-plans">Planned AI allowances</h2><p class="muted">These apply once AI generation is switched on. No payment is taken and no price has been set.</p></div><div class="st-plans">${plan('', 'Free', '3 <small>AI generations a month</small>', ['Signed-in members with a verified email', 'Demos, editor, preview and ZIP stay free', 'Limit counted by the server'])}${plan('premium', 'Premium', '100 <small>AI generations a month</small>', ['Members approved by the site owner', 'Each AI build or edit uses one generation', 'Limit counted by the server'])}</div></section>
+<section class="st-glass" id="st-faq"><h2>Questions</h2>${faqHtml(faqs)}</section>
 </div>
 <dialog id="st-upgrade" aria-labelledby="st-up-title"><h2 id="st-up-title">Monthly limit reached</h2><p>You have used all your AI generations for this month. Your projects stay available to edit and download.</p><p>Premium membership includes more generations and is approved by the site owner.</p><div class="st-row"><a class="st-btn gold" href="../premium/">See Premium</a><button type="button" class="st-btn" id="st-upgrade-close">Close</button></div></dialog>
 </div>`;

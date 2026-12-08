@@ -82,7 +82,13 @@
     list.forEach(function (m) { var li = el('li', undefined, m.from); li.appendChild(el('b', m.from === 'you' ? 'You' : 'Studio')); li.appendChild(el('span', m.text)); $('st-chat').appendChild(li); });
     $('st-chat').scrollTop = $('st-chat').scrollHeight;
   }
-  function renderAll() { renderHeader(); renderFiles(); renderVersions(); renderChat(); renderLibrary(); updateButtons(); }
+  function renderStats() {
+    $('st-s-projects').textContent = projects.length;
+    $('st-s-versions').textContent = projects.reduce(function (n, p) { return n + (p.versions ? p.versions.length : 0); }, 0);
+    $('st-empty').hidden = !!current;
+    $('st-frame').hidden = !current;
+  }
+  function renderAll() { renderHeader(); renderFiles(); renderVersions(); renderChat(); renderLibrary(); updateButtons(); renderStats(); }
 
   function open(p) {
     keepEditor(); if (dirty && current) save();
@@ -118,6 +124,7 @@
   /* ---------- library and demos ---------- */
   function renderLibrary() {
     var box = $('st-library'); box.textContent = '';
+    renderStats();
     if (!projects.length) return box.appendChild(el('p', 'No saved projects yet. Open a demonstration to start one, or create a blank project.', 'muted'));
     projects.forEach(function (p) {
       var card = el('article', undefined, 'st-card' + (current && p.id === current.id ? ' on' : ''));
@@ -141,7 +148,10 @@
   function categoryName(v) { var o = $('st-category').querySelector('option[value="' + v + '"]'); return o ? o.textContent : 'Custom software'; }
   function renderDemos() {
     StudioDemos.forEach(function (d) {
-      var card = el('article', undefined, 'st-card');
+      var card = el('article', undefined, 'st-card st-demo');
+      var thumb = el('div', undefined, 'st-thumb ' + d.id); thumb.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < 9; i++) thumb.appendChild(el('i'));
+      card.appendChild(thumb);
       card.appendChild(el('span', 'Demonstration', 'st-tag'));
       card.appendChild(el('h3', d.name)); card.appendChild(el('p', d.about, 'muted'));
       card.appendChild(btn('Open a copy', function () { var p = add(d.name + ' (demonstration)', d.category, d.files, 'Demonstration'); if (p) { open(p); say('A copy of the demonstration is open. It uses no AI generations.'); } }, 'gold'));
@@ -155,6 +165,10 @@
     $('st-generate').disabled = !can;
     $('st-edit').disabled = !can || !current;
     ['st-apply', 'st-refresh', 'st-newtab', 'st-zip', 'st-onefile', 'st-single'].forEach(function (id) { $(id).disabled = !current; });
+  }
+  function aiOn() {
+    $('st-s-ai').textContent = 'Switched on'; $('st-aitag').textContent = 'Available';
+    var wrap = $('st-builder').parentNode; wrap.insertBefore($('st-builder'), $('st-demos-sec')); /* the builder leads once it works */
   }
   function usageText(u) { $('st-usage').textContent = 'Generations used: ' + u.used + ' / ' + u.limit + ' · Remaining: ' + u.remaining; }
   function call(path, options) {
@@ -171,9 +185,10 @@
     n.hidden = !text;
   }
   function connect() {
-    if (!api) return notice('AI generation is not switched on yet: it needs the site\'s account server and an AI provider key. The demonstrations, code editor, preview, versions and ZIP export work now.');
+    if (!api) return notice('AI generation is not switched on yet. Everything else on this page works now: demo apps, editor, preview, versions and ZIP download.');
     call('/api/studio/status').then(function (s) {
       ai.enabled = s.enabled;
+      if (s.enabled) aiOn();
       if (!s.enabled) return notice('AI generation is not switched on yet. Demonstrations and editing work now.');
       return call('/api/studio/usage').then(function (u) {
         ai.signedIn = true; ai.csrf = u.csrf; usageText(u); notice('');
@@ -260,6 +275,7 @@
     var p = add('Blank project', 'custom', { 'index.html': '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>My app</title>\n<link rel="stylesheet" href="style.css">\n</head>\n<body>\n<h1>My app</h1>\n<script src="app.js"></script>\n</body>\n</html>\n', 'style.css': 'body{font-family:system-ui,sans-serif;margin:24px}\n', 'app.js': '// Your code\n' }, 'Edited');
     if (p) open(p);
   });
+  $('st-hero-demo').addEventListener('click', function () { var first = $('st-demos').querySelector('button'); if (first) first.click(); });
   $('st-upgrade-close').addEventListener('click', function () { $('st-upgrade').close(); });
   resizer($('st-split-left'), 'left'); resizer($('st-split-right'), 'right');
   renderDemos(); renderAll(); connect();
