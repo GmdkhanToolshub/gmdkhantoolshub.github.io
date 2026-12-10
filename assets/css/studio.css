@@ -244,3 +244,11 @@ body:has(.st) .shop-fab{display:none!important}
 @media (max-width:900px){.st-art .st-win{margin-left:0}.st-mini{display:none}}
 @media (max-width:600px){.st-wrap{gap:32px}.st-search{max-width:none}}
 .st .st-tablewrap tbody tr, .st .st-tablewrap tbody tr:nth-child(even), .st .st-tablewrap tbody tr:hover{background:transparent}
+/* tables: the site's striped light-table rules must not reach inside the navy studio */
+.st .st-tablewrap{border-color:rgba(255,255,255,.12);background:#121a2e}
+.st .st-tablewrap table, .st .st-tablewrap thead tr, .st .st-tablewrap tbody tr{background:transparent!important;border:0!important;box-shadow:none!important}
+.st .st-tablewrap tbody td, .st .st-tablewrap tbody th{background:transparent!important;color:#d3d9e8!important;border-color:rgba(255,255,255,.09)!important}
+.st .st-tablewrap tbody td:first-child{color:#fff!important;font-weight:600}
+.st .st-tablewrap thead th{background:#0b1120!important;color:#f3d77a!important;border-color:rgba(212,175,55,.28)!important}
+.st .st-tablewrap tbody tr:hover td{background:rgba(255,255,255,.04)!important}
+.st .st-tablewrap code{color:#f3d77a}
