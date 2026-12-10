@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="robots" content="noindex,follow">
+<title>Demo dashboard | GM Hospital Intelligence Portal</title>
+<link rel="icon" href="../../assets/img/pwa/gm-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/hospital.css?v=29c8118b">
+</head>
+<body class="h-app">
+<a class="h-skip" href="#h-view">Skip to content</a>
+<div class="h-banner">Demonstration with made-up data. Do not enter real patient information. <a href="../">About the portal</a></div>
+<div class="h-frame">
+<header class="h-head"><p class="h-brand">GM Hospital Intelligence <b>Management Dashboard</b></p></header>
+<div class="h-window">
+<div class="h-art" id="h-art"></div>
+<div class="h-winbar"><button type="button" id="h-menu" class="h-iconbtn h-burger" data-icon="menu" aria-label="Menu" aria-expanded="false"></button><span class="h-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+<div class="h-searchbox" data-icon="search"><input id="h-search" type="search" placeholder="Search patient, doctor, or appointment..." aria-label="Search patients, doctors and appointments" autocomplete="off"><div id="h-found" class="h-found" hidden></div></div>
+<span class="h-grow"></span>
+<select id="h-theme" class="h-theme" aria-label="Theme"><option value="classic">Operations Navy</option><option value="dark">Executive Dark</option><option value="white">Clinical White</option><option value="aurora">Premium Aurora</option></select>
+<button type="button" id="h-refresh" class="h-iconbtn" data-icon="refresh" aria-label="Refresh dashboard"></button>
+<div class="h-pop"><button type="button" id="h-bell" class="h-iconbtn" data-icon="bell" aria-label="Notifications"><span id="h-dot" class="h-dot"></span></button><div id="h-notes" class="h-menu" hidden><b>Sample notifications</b><ul></ul></div></div>
+<div class="h-pop"><button type="button" id="h-user" class="h-avatar" data-icon="user" aria-label="User profile"></button><div id="h-me" class="h-menu" hidden><b>Demo user</b><p>Hospital administrator (demonstration)</p><a href="#settings">Settings</a><span id="settings" hidden></span><a href="../../account/">Sign in for Premium</a><a href="../">Leave the demo</a></div></div>
+</div>
+<div class="h-body">
+<nav class="h-side" id="h-nav" aria-label="Portal sections"></nav>
+<main class="h-main">
+<div class="h-heading"><h1 id="h-title">Dashboard</h1><p id="h-sub"></p></div>
+<div id="h-view"></div>
+<noscript><p>This demonstration needs JavaScript.</p></noscript>
+</main>
+</div>
+</div>
+</div>
+<dialog id="h-dialog"><form id="h-form"></form></dialog>
+<dialog id="h-upgrade" aria-labelledby="h-up-title"><h2 id="h-up-title">Excel and PDF export are Premium features</h2><p id="h-why"></p>
+<ul><li>Patient, appointment, doctor and department reports</li><li>Bed occupancy, billing and inventory reports</li><li>One consolidated management report with a summary</li><li>Reports follow your search, filters and dates, and use the standard sample data, not edits made in this demo</li></ul>
+<p class="h-note">Pricing is agreed per hospital. No payment is taken on this page.</p>
+<div class="h-row"><a class="h-btn primary" href="../#upgrade">See plans and request access</a><a class="h-btn" href="../../account/">Sign in</a><button type="button" class="h-btn" id="h-close">Keep using the demo</button></div></dialog>
+<div id="h-toast" class="h-toast" role="status" aria-live="polite"></div>
+<div id="h-print" class="h-print"></div>
+<script src="../../assets/js/account-config.js?v=4bedc529"></script>
+<script src="../../assets/js/scene.js?v=61a6aaa1"></script>
+<script src="../../assets/js/hospital/data.js?v=5f41d953"></script>
+<script src="../../assets/js/hospital/app.js?v=5321eed9"></script>
+</body>
+</html>

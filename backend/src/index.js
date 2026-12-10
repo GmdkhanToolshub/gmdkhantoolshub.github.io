@@ -4,6 +4,9 @@
 // provider (needs your merchant account), see README "Gateway and wallet".
 import { membership } from './members.js';
 import { studio } from './studio.js';
+import { hospital } from './hospital.js';
+import { hubExport } from './intelligence.js';
+import { leads } from './leads.js';
 const enc = new TextEncoder();
 const VERSION = '0.1.0';
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -267,6 +270,9 @@ async function exportCsv(env, url) {
 
 const members = membership({ json, str, optStr, bad, rand, sha256, same, pbkdf2, now, rateLimit, audit, notify, cookieOf, origins });
 const appStudio = studio({ json, bad, rand, now, rateLimit, audit, userOf: members.userOf, hasAccess: members.hasAccess });
+const gmHospital = hospital({ bad, rateLimit, audit, origins, requireFeature: members.requireFeature });
+const gmHub = hubExport({ bad, rateLimit, audit, origins, requireFeature: members.requireFeature });
+const gmLeads = leads({ json, str, optStr, bad, rand, now, rateLimit, audit, origins, need: (a, roles) => need(a, roles) });
 
 async function route(req, env, ctx) {
   const url = new URL(req.url), path = url.pathname.replace(/\/+$/, '') || '/', m = req.method; let x;
@@ -282,6 +288,9 @@ async function route(req, env, ctx) {
   if ((x = path.match(/^\/api\/orders\/(GM-[A-Z0-9]{8})\/receipt$/)) && m === 'POST') return uploadReceipt(req, env, x[1]);
   if ((x = path.match(/^\/api\/orders\/(GM-[A-Z0-9]{8})\/cancel$/)) && m === 'POST') { const o = await loadOrderByToken(env, req, x[1]); if (o.status !== 'pending_payment') throw bad('not_cancellable', 'Only unpaid orders can be cancelled.', 409); await env.DB.prepare("UPDATE orders SET status='cancelled' WHERE id=? AND status='pending_payment'").bind(o.id).run(); await audit(env, null, 'order.cancel', 'order', o.ref, 'by customer'); return { ok: true }; }
   if (path === '/api/webhooks/gateway' && m === 'POST') return webhook(req, env);
+  if (path.startsWith('/api/hospital/')) { const r = await gmHospital.publicRoutes(req, env, url, path, m); if (r) return r; }
+  if (path.startsWith('/api/intelligence/')) { const r = await gmLeads.publicRoutes(req, env, path, m); if (r) return r; }
+  if (path.startsWith('/api/intelligence/')) { const r = await gmHub.publicRoutes(req, env, url, path, m); if (r) return r; }
   if (path.startsWith('/api/studio/')) { const r = await appStudio.publicRoutes(req, env, path, m); if (r) return r; }
   if (path === '/api/features' || path.startsWith('/api/auth/') || path.startsWith('/api/premium/')) { const r = await members.publicRoutes(req, env, ctx, path, m); if (r) return r; }
   if (path === '/api/admin/setup' && m === 'POST') return adminSetup(req, env);
@@ -291,6 +300,7 @@ async function route(req, env, ctx) {
     if (path === '/api/admin/logout' && m === 'POST') { await env.DB.prepare('DELETE FROM sessions WHERE token_hash=?').bind(await sha256(cookieOf(req, 'gm_admin'))).run(); await audit(env, a.id, 'logout', 'admin', a.id, ''); return [{ ok: true }, 200, { 'Set-Cookie': sessionCookie(env, '', 0) }]; }
     { const r = await members.adminRoutes(req, env, ctx, a, url, path, m); if (r) return r; }
     { const r = await appStudio.adminRoutes(req, env, a, path, m); if (r) return r; }
+    { const r = await gmLeads.adminRoutes(req, env, a, url, path, m); if (r) return r; }
     if (path === '/api/admin/me' && m === 'GET') return { email: a.email, role: a.role, csrf: a.csrf };
     if (path === '/api/admin/dashboard' && m === 'GET') return dashboard(env);
     if (path === '/api/admin/orders' && m === 'GET') return listOrders(env, url);

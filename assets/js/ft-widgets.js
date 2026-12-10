@@ -122,7 +122,7 @@
 
   /* ---------- QR code (library loaded on first use) ---------- */
   var qi = $('#qr-in'), qo = $('#qr-out'), qd = $('#qr-dl'), qCanvas = null, qLoad = null;
-  function loadLib() { return qLoad || (qLoad = new Promise(function (res, rej) { if (window.qrcode) return res(); var s = d.createElement('script'); s.src = (d.body.getAttribute('data-root') || './') + 'assets/vendor/qrcode.js?v=fbb6b69b'; s.onload = res; s.onerror = rej; d.head.appendChild(s); })); }
+  function loadLib() { return qLoad || (qLoad = new Promise(function (res, rej) { if (window.qrcode) return res(); var s = d.createElement('script'); s.src = (d.body.getAttribute('data-root') || './') + 'assets/vendor/qrcode.js?v=00000000'; s.onload = res; s.onerror = rej; d.head.appendChild(s); })); }
   function qrMake() {
     var v = qi.value.trim(); if (!v) { qo.innerHTML = '<span class="ftd-sub">Type a link or text</span>'; qd.disabled = true; return; }
     loadLib().then(function () {

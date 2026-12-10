@@ -285,5 +285,5 @@ export function membership(h) {
     return null;
   }
 
-  return { publicRoutes, adminRoutes, userOf, hasAccess };
+  return { publicRoutes, adminRoutes, userOf, hasAccess, requireFeature };
 }

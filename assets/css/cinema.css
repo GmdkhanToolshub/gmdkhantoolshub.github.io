@@ -1,0 +1,45 @@
+/* Cinematic portal heroes: a photograph under a colour-graded veil, with the page's own headline and buttons on top. */
+.page-hero.gm-cine{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(430px,38vw,600px);display:flex;align-items:center;background:#06102b!important;color:#fff;padding-block:clamp(28px,4vw,56px)}
+.gm-cine>.container{position:relative;z-index:2;width:100%}
+.gm-cine>.container>*:not(.btn-row):not(.breadcrumb){max-width:min(620px,100%)}
+.gm-cine-bg{position:absolute;inset:0;z-index:0}
+.gm-cine-bg img{width:100%;height:100%;object-fit:cover;object-position:72% 35%;animation:gm-kenburns 18s ease-out both}
+.page-hero.gm-cine::before{display:none}
+.page-hero.gm-cine::after{content:"";position:absolute;inset:0;z-index:1;opacity:1!important;background:linear-gradient(90deg,rgba(4,10,32,.94) 0%,rgba(5,12,38,.82) 38%,rgba(6,14,44,.25) 66%,rgba(6,14,44,.05) 100%),linear-gradient(0deg,rgba(4,10,32,.7),transparent 35%);pointer-events:none}
+.gm-cine h1,.gm-cine .lead,.gm-cine p,.gm-cine .breadcrumb,.gm-cine .breadcrumb a,.gm-cine .breadcrumb li{color:#fff!important;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.gm-cine h1{font-size:clamp(2rem,4.2vw,3.35rem);line-height:1.1;letter-spacing:-.025em}
+.gm-cine .lead,.gm-cine .gi-tag{color:#DCE6FF!important;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.gm-cine .eyebrow{color:#7FE9FA!important}
+.gm-cine .gradient-text{background:linear-gradient(90deg,#7FE9FA,#B9C4FF)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none}
+.gm-cine .btn-row{margin-top:24px}
+.gm-cine .btn-ghost{background:rgba(255,255,255,.10);color:#fff;border-color:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gm-cine .btn-ghost:hover{background:rgba(255,255,255,.2);color:#fff}
+.gm-cine .btn-primary{box-shadow:0 14px 30px -12px rgba(30,123,255,.9)}
+@keyframes gm-kenburns{from{transform:scale(1.07)}to{transform:scale(1)}}
+@media (max-width:640px){
+  .page-hero.gm-cine{display:block;min-height:0;padding-block:0 28px}
+  .gm-cine-bg{position:relative;display:block;aspect-ratio:720/626;margin:0 0 -64px}
+  .gm-cine-bg img{object-position:50% 30%}
+  .page-hero.gm-cine::after{background:linear-gradient(180deg,rgba(4,10,32,0) 20%,rgba(6,16,43,.75) 52%,#06102b 70%)}
+}
+@media (prefers-reduced-motion:reduce){.gm-cine-bg img{animation:none}}
+@media print{.gm-cine-bg{display:none}}
+/* a page with a photo hero does not repeat the same photo inside its dashboard */
+body:has(.page-hero.gm-cine) .gi-art{display:none}
+/* the "On this page" box becomes a slim glass strip under the text, so it does not cover the picture */
+.page-hero.gm-cine .gmhp-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:min(620px,100%)}
+.page-hero.gm-cine .gmhp-wrap>*:not(.gmhp-main){background:rgba(8,18,52,.62)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:16px;box-shadow:none!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);min-width:0}
+.page-hero.gm-cine .gmhp-art{display:none!important}
+.page-hero.gm-cine .gmhp-title{color:#C9D6FF!important;text-shadow:none}
+.page-hero.gm-cine .gmhp-title span{color:#7FE9FA!important}
+.page-hero.gm-cine .gmhp-list{display:flex!important;overflow-x:auto;padding:0 0 4px;scrollbar-width:thin}
+.page-hero.gm-cine .gmhp-list li{flex:none}
+.page-hero.gm-cine .gmhp-list a{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.22)!important;color:#fff!important;white-space:nowrap}
+.gm-cine>.container p a,.gm-cine .gmhp-main p a{color:#9DEBFF!important}
+/* the shop's product panel keeps its own dark-on-light text */
+.page-hero.gm-cine .gmhp-list{scrollbar-color:rgba(255,255,255,.35) transparent}
+.page-hero.gm-cine .sh-show{background:var(--surface)!important}
+.page-hero.gm-cine .sh-show p,.page-hero.gm-cine .sh-show p b,.page-hero.gm-cine .sh-show li{color:var(--text)!important;text-shadow:none!important}
+/* the redesign layer must not recolour the headline or buttons that sit on a photograph */
+html:root body .page-hero.gm-cine .gradient-text{background:none!important;color:#8FE3FF!important;-webkit-text-fill-color:#8FE3FF!important}
+html:root body .page-hero.gm-cine .btn-ghost,html:root body .page-hero.gm-cine .btn-outline{background:rgba(255,255,255,.12)!important;color:#fff!important;border-color:rgba(255,255,255,.6)!important}

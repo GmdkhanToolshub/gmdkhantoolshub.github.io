@@ -210,3 +210,22 @@ main details.faq[open]{box-shadow:var(--shadow)}
 /* phones: the home hero slides in without fading, so its text is not delayed */
 @keyframes gm-slide{from{transform:translateY(14px)}}
 @media (max-width:760px){.v2-hero-grid>*{animation-name:gm-slide}}
+
+/* header fit: the menu now has eleven items (Intelligence Hub and Hospital Management added) */
+@media (min-width: 1101px) {
+  .site-header .container.nav { max-width: min(1600px, 100%); padding-inline: 16px; gap: 10px; }
+  .site-header #nav-links { gap: 0; }
+  .site-header #nav-links > li > .nav-link { padding-inline: 7px; font-size: .86rem; white-space: nowrap; }
+  .site-header .nav-search .ns-text, .site-header .nav-search kbd { display: none; }
+  .site-header .nav-actions { gap: 6px; }
+}
+/* narrower desktops: the menu takes its own row, so the name and the header button stay visible */
+@media (min-width: 1101px) and (max-width: 1360px) {
+  :root { --header-h: 108px; }
+  html { scroll-padding-top: 126px; }
+  .site-header .container.nav { flex-wrap: wrap; justify-content: space-between; row-gap: 0; padding-block: 4px; }
+  .site-header .container.nav > nav { order: 3; flex: 1 0 100%; display: flex; justify-content: center; }
+  .site-header #nav-links > li > .nav-link { padding-inline: 8px; font-size: .84rem; }
+  .site-header #nav-links > li.has-menu { position: static; }
+  .site-header .nav-menu { max-height: calc(100vh - 180px); overflow-y: auto; }
+}
