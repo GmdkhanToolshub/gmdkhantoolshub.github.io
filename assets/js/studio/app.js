@@ -146,17 +146,47 @@
     });
   }
   function categoryName(v) { var o = $('st-category').querySelector('option[value="' + v + '"]'); return o ? o.textContent : 'Custom software'; }
+  /* the cards and their descriptions are in the page; this adds the two buttons to each */
+  var peeked = null;
+  function openCopy(d) {
+    var p = add(d.name + ' (demonstration)', d.category, d.files, 'Demonstration');
+    if (p) { open(p); say('A copy of the demonstration is open. It uses no AI generations.'); }
+  }
+  function peek(d) {
+    peeked = d; $('st-peek-title').textContent = d.name;
+    var f = document.createElement('iframe'); f.title = d.name + ' preview'; f.setAttribute('sandbox', Studio.SANDBOX); f.srcdoc = Studio.assemble(d.files, true);
+    $('st-peek-body').textContent = ''; $('st-peek-body').appendChild(f);
+    $('st-peek').showModal();
+  }
   function renderDemos() {
     StudioDemos.forEach(function (d) {
-      var card = el('article', undefined, 'st-card st-demo');
-      var thumb = el('div', undefined, 'st-thumb ' + d.id); thumb.setAttribute('aria-hidden', 'true');
-      for (var i = 0; i < 9; i++) thumb.appendChild(el('i'));
-      card.appendChild(thumb);
-      card.appendChild(el('span', 'Demonstration', 'st-tag'));
-      card.appendChild(el('h3', d.name)); card.appendChild(el('p', d.about, 'muted'));
-      card.appendChild(btn('Open a copy', function () { var p = add(d.name + ' (demonstration)', d.category, d.files, 'Demonstration'); if (p) { open(p); say('A copy of the demonstration is open. It uses no AI generations.'); } }, 'gold'));
-      $('st-demos').appendChild(card);
+      var card = document.querySelector('[data-demo="' + d.id + '"]');
+      if (!card) return;
+      var row = card.querySelector('.st-cardbtns');
+      var see = btn('Preview', function () { peek(d); }); see.setAttribute('aria-label', 'Preview ' + d.name);
+      var take = btn('Open a copy', function () { openCopy(d); }, 'gold'); take.setAttribute('data-open', d.id); take.setAttribute('aria-label', 'Open a copy of ' + d.name);
+      row.appendChild(see); row.appendChild(take);
     });
+    $('st-peek-close').addEventListener('click', function () { $('st-peek').close(); });
+    $('st-peek-open').addEventListener('click', function () { var d = peeked; $('st-peek').close(); if (d) openCopy(d); });
+    $('st-peek').addEventListener('close', function () { $('st-peek-body').textContent = ''; });
+  }
+
+  /* ---------- search and category filter ---------- */
+  var filter = 'all';
+  function sift() {
+    var q = $('st-q').value.trim().toLowerCase(), shown = 0, cards = document.querySelectorAll('[data-demo]');
+    [].forEach.call(cards, function (c) {
+      var ok = (filter === 'all' || c.getAttribute('data-group') === filter) && (!q || c.textContent.toLowerCase().indexOf(q) >= 0);
+      c.hidden = !ok; if (ok) shown++;
+    });
+    $('st-none').hidden = shown > 0;
+    $('st-count').textContent = shown === cards.length ? 'Showing all ' + shown + ' demos' : 'Showing ' + shown + ' of ' + cards.length + ' demos';
+  }
+  function setFilter(v) {
+    filter = v;
+    [].forEach.call(document.querySelectorAll('[data-filter]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === v); });
+    sift();
   }
 
   /* ---------- AI ---------- */
@@ -275,9 +305,12 @@
     var p = add('Blank project', 'custom', { 'index.html': '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>My app</title>\n<link rel="stylesheet" href="style.css">\n</head>\n<body>\n<h1>My app</h1>\n<script src="app.js"></script>\n</body>\n</html>\n', 'style.css': 'body{font-family:system-ui,sans-serif;margin:24px}\n', 'app.js': '// Your code\n' }, 'Edited');
     if (p) open(p);
   });
-  $('st-hero-demo').addEventListener('click', function () { var first = $('st-demos').querySelector('button'); if (first) first.click(); });
+  $('st-hero-demo').addEventListener('click', function () { var first = $('st-demos').querySelector('[data-open]'); if (first) first.click(); });
+  $('st-q').addEventListener('input', sift);
+  [].forEach.call(document.querySelectorAll('[data-filter]'), function (b) { b.addEventListener('click', function () { setFilter(b.getAttribute('data-filter')); }); });
+  $('st-clear').addEventListener('click', function () { $('st-q').value = ''; setFilter('all'); $('st-q').focus(); });
   $('st-upgrade-close').addEventListener('click', function () { $('st-upgrade').close(); });
   resizer($('st-split-left'), 'left'); resizer($('st-split-right'), 'right');
-  renderDemos(); renderAll(); connect();
+  renderDemos(); sift(); renderAll(); connect();
   if (projects.length) { current = projects[0]; renderAll(); preview(); }
 })();
