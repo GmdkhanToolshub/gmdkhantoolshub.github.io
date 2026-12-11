@@ -53,3 +53,16 @@ html:root body .page-hero.gm-cine .gmhp-title,html:root body .page-hero.gm-cine 
 html:root body .page-hero.gm-cine .gmhp-list{scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 html:root body .page-hero.gm-cine .gmhp-list::-webkit-scrollbar{display:none}
 @media (max-width:640px){html:root body .page-hero.gm-cine::after{background:linear-gradient(180deg,rgba(4,10,32,0) 20%,rgba(6,16,43,.8) 50%,#06102b 68%)}}
+/* readability: the words sit on a solid panel of navy; the photograph starts where the text column ends */
+@media (min-width:641px){
+  html:root body .page-hero.gm-cine::after{--edge:calc(max(0px,(100% - 1200px) / 2) + min(640px,56%));background:linear-gradient(90deg,#070f26 0,#070f26 var(--edge),rgba(7,15,38,.86) calc(var(--edge) + 70px),rgba(7,15,38,.35) calc(var(--edge) + 190px),rgba(7,15,38,0) calc(var(--edge) + 330px)),linear-gradient(0deg,rgba(7,15,38,.45),transparent 25%)}
+}
+@media (max-width:640px){html:root body .page-hero.gm-cine::after{background:linear-gradient(180deg,rgba(7,15,38,0) 22%,rgba(7,15,38,.9) 44%,#070f26 52%)}}
+html:root body .page-hero.gm-cine{background:#070f26!important}
+html:root body .page-hero.gm-cine h1,html:root body .page-hero.gm-cine .lead,html:root body .page-hero.gm-cine .gi-tag,html:root body .page-hero.gm-cine p,html:root body .page-hero.gm-cine .breadcrumb *{text-shadow:none!important}
+html:root body .page-hero.gm-cine .lead{color:#EEF2FA!important;font-size:1.08rem;line-height:1.7}
+html:root body .page-hero.gm-cine .gi-tag{color:#fff!important;font-weight:600}
+/* the redesign layer hides .page-hero::after on every page; photo headers need it, because it is the shade behind the words */
+html:root body .page-hero.gm-cine::after{display:block!important;-webkit-mask-image:none!important;mask-image:none!important;inset:0!important}
+/* dashboard and portal pages: no floating promotions over the controls */
+body:has(#gi) .shop-fab,body:has(#gi) .gmapp,body:has(.gi-hero) .shop-fab,body:has(.gi-hero) .gmapp,body:has(.h-app) .shop-fab,body:has(.h-app) .gmapp{display:none!important}
