@@ -41,5 +41,15 @@ body:has(.page-hero.gm-cine) .gi-art{display:none}
 .page-hero.gm-cine .sh-show{background:var(--surface)!important}
 .page-hero.gm-cine .sh-show p,.page-hero.gm-cine .sh-show p b,.page-hero.gm-cine .sh-show li{color:var(--text)!important;text-shadow:none!important}
 /* the redesign layer must not recolour the headline or buttons that sit on a photograph */
-html:root body .page-hero.gm-cine .gradient-text{background:none!important;color:#8FE3FF!important;-webkit-text-fill-color:#8FE3FF!important}
+html:root body .page-hero.gm-cine .gradient-text{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 html:root body .page-hero.gm-cine .btn-ghost,html:root body .page-hero.gm-cine .btn-outline{background:rgba(255,255,255,.12)!important;color:#fff!important;border-color:rgba(255,255,255,.6)!important}
+
+/* calm, one-colour typography on photographs: white headline, soft blue-grey text, a deeper shade behind the words */
+html:root body .page-hero.gm-cine::after{background:linear-gradient(90deg,rgba(4,10,28,.96) 0%,rgba(4,10,28,.9) 40%,rgba(5,12,32,.5) 62%,rgba(6,14,36,.08) 100%),linear-gradient(0deg,rgba(4,10,28,.6),transparent 40%)}
+html:root body .page-hero.gm-cine .eyebrow{color:#C5D3EC!important}
+html:root body .page-hero.gm-cine .eyebrow::before{background:#C5D3EC!important}
+html:root body .page-hero.gm-cine .lead,html:root body .page-hero.gm-cine .gi-tag{color:#E6ECF7!important}
+html:root body .page-hero.gm-cine .gmhp-title,html:root body .page-hero.gm-cine .gmhp-title span{color:#C5D3EC!important}
+html:root body .page-hero.gm-cine .gmhp-list{scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+html:root body .page-hero.gm-cine .gmhp-list::-webkit-scrollbar{display:none}
+@media (max-width:640px){html:root body .page-hero.gm-cine::after{background:linear-gradient(180deg,rgba(4,10,32,0) 20%,rgba(6,16,43,.8) 50%,#06102b 68%)}}

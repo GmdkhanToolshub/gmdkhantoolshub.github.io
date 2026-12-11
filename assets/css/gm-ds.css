@@ -371,3 +371,8 @@ html:root[data-theme="dark"] .gx-search input, html:root[data-theme="dark"] .v2-
   html:root body .site-header .container.nav { flex-wrap: wrap; justify-content: space-between; row-gap: 0; padding-block: 4px; height: auto; }
   html:root body .site-header .container.nav > nav { order: 3; flex: 1 0 100%; display: flex; justify-content: center; margin-left: 0; }
 }
+/* keep the two-row header whole after scrolling */
+@media (min-width: 1101px) and (max-width: 1440px) {
+  html:root body .site-header.scrolled .container.nav, html:root body .site-header .container.nav { height: auto !important; transition: none; }
+  html:root body .site-header, html:root body .site-header.scrolled { height: auto !important; }
+}

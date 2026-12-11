@@ -28,6 +28,18 @@
 - [FMCG sample dashboard](https://gmtoolshub.com/portfolio/fmcg-sales-bi/): invented sample data with a downloadable Excel workbook; not client work
 - [About the author](https://gmtoolshub.com/about/)
 
+## Business portals and dashboard demos
+- [Hospital Management portal](https://gmtoolshub.com/hospital-management/): demonstration of patients, appointments, beds, billing, pharmacy and laboratory views, with made-up data
+- [GM Intelligence Hub](https://gmtoolshub.com/intelligence-hub/): fifteen interactive dashboard demos with made-up data; custom work is quoted per project
+- [What should a hospital dashboard show first?](https://gmtoolshub.com/intelligence-hub/for-hospitals/)
+- [What does a clinic need to measure?](https://gmtoolshub.com/intelligence-hub/for-clinics/)
+- [How does a pharmacy reduce expired and missing stock?](https://gmtoolshub.com/intelligence-hub/for-pharmacies/)
+- [How is laboratory turnaround time measured?](https://gmtoolshub.com/intelligence-hub/for-laboratories/)
+- [Which numbers matter most in a shop?](https://gmtoolshub.com/intelligence-hub/for-retail/)
+- [How can a small factory find its biggest losses?](https://gmtoolshub.com/intelligence-hub/for-manufacturing/)
+- [Why do departments report different figures for the same thing?](https://gmtoolshub.com/intelligence-hub/for-corporate/)
+- [How do you report across several countries and currencies?](https://gmtoolshub.com/intelligence-hub/international/)
+
 ## Notes
 - Calculators give estimates for general information. Rates, tax slabs and prices are entered or checked by the user.
 - Full page map: https://gmtoolshub.com/llms-full.txt

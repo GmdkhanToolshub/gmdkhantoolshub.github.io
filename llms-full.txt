@@ -6,6 +6,18 @@ See also the short summary at https://gmtoolshub.com/llms.txt . This file lists 
 ## home (1)
 - [GM Tools Hub: Free Online Tools & Business Solutions](https://gmtoolshub.com/): Free online utilities, premium Excel business templates, embeddable calculators and business solutions from GM Tools Hub. Free tools need no account.
 
+## Business portals and dashboard demos
+- [Hospital Management portal](https://gmtoolshub.com/hospital-management/): demonstration of patients, appointments, beds, billing, pharmacy and laboratory views, with made-up data
+- [GM Intelligence Hub](https://gmtoolshub.com/intelligence-hub/): fifteen interactive dashboard demos with made-up data; custom work is quoted per project
+- [What should a hospital dashboard show first?](https://gmtoolshub.com/intelligence-hub/for-hospitals/)
+- [What does a clinic need to measure?](https://gmtoolshub.com/intelligence-hub/for-clinics/)
+- [How does a pharmacy reduce expired and missing stock?](https://gmtoolshub.com/intelligence-hub/for-pharmacies/)
+- [How is laboratory turnaround time measured?](https://gmtoolshub.com/intelligence-hub/for-laboratories/)
+- [Which numbers matter most in a shop?](https://gmtoolshub.com/intelligence-hub/for-retail/)
+- [How can a small factory find its biggest losses?](https://gmtoolshub.com/intelligence-hub/for-manufacturing/)
+- [Why do departments report different figures for the same thing?](https://gmtoolshub.com/intelligence-hub/for-corporate/)
+- [How do you report across several countries and currencies?](https://gmtoolshub.com/intelligence-hub/international/)
+
 ## tools (75)
 - [Free Tools & Gadgets: PDF, Image & Calculators](https://gmtoolshub.com/tools/): 74 free tools and gadgets: merge and convert PDFs, convert and resize images, calculators, clocks, timers, notepad, QR and barcode makers.
 - [Age Calculator by Date of Birth](https://gmtoolshub.com/tools/age-calculator/): Free age calculator: enter a date of birth to get exact age in years, months and days, total days, weeks and hours, next birthday and weekday born.
