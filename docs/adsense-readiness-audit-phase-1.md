@@ -168,3 +168,40 @@ The public repository shows a substantial, functioning project with a number of 
 The correct response is not to bulk-generate more articles, inflate word counts, or indiscriminately hide pages. It is to assess every URL, improve weak pages, remove or noindex only pages that should not be search landing pages, verify data and functionality, and document the evidence.
 
 **Status: Phase 1 source-level audit documented. Full page-by-page review and implementation remain in progress. No live-site changes have been made.**
+
+
+## 10. Owner-provided AdSense and Search Console evidence
+
+The site owner supplied screenshots dated 19 December 2026.
+
+### AdSense → Manage your sites
+
+- Site: `gmtoolshub.com`
+- Approval status: **Needs attention**
+- Status detail: **Low-value content**
+- Ads.txt status: **Authorised**
+- Last updated shown: **19 Dec 2026, 13:29 PKT**
+
+This confirms that the current AdSense status is a content-value rejection and that the AdSense interface recognises the ads.txt file as authorised. It does not establish which individual pages were assessed or the exact content changes Google expects.
+
+### Search Console → Page indexing
+
+- Indexed: **60**
+- Not indexed: **334**
+- Total shown by the two summary cards: **394**
+- The screenshot indicates **5 reasons** for non-indexing, but does not show the names or counts for those reasons.
+
+The repository sitemap contains 225 URLs. The 394 Search Console total is therefore not directly comparable to the sitemap count: Search Console reports URLs Google knows about in the property, including URLs that may not currently be in the sitemap, such as alternate, duplicate, parameterised, historical or otherwise discovered URLs. This difference needs to be reconciled from the report export rather than assumed to be 169 duplicate or poor-quality pages.
+
+**Important:** A URL being "Not indexed" is not automatically a defect and is not proof of AdSense low-value content. Google says owners should inspect the reason and determine whether the URL should be indexed. Legitimate exclusions can include duplicates, redirects, noindex pages and other URLs that are not intended to appear in Search. See Google's [Page indexing report guidance](https://support.google.com/webmasters/answer/7440203?hl=en).
+
+### Evidence still needed
+
+Export the Search Console Page indexing report, including the reason table and example URLs. For each of the five reasons, record:
+- Exact reason label and source (Website or Google).
+- Number of affected URLs.
+- Example URLs.
+- Whether each URL is in the submitted sitemap.
+- Whether the URL is intended to be indexed.
+
+Also provide the AdSense site details view if it displays any additional information beneath "Low-value content". Do not share login credentials or verification codes.
