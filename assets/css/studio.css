@@ -252,3 +252,5 @@ body:has(.st) .shop-fab{display:none!important}
 .st .st-tablewrap thead th{background:#0b1120!important;color:#f3d77a!important;border-color:rgba(212,175,55,.28)!important}
 .st .st-tablewrap tbody tr:hover td{background:rgba(255,255,255,.04)!important}
 .st .st-tablewrap code{color:#f3d77a}
+/* unfinished: hidden */
+#st-builder,.st-stat:has(#st-s-ai),.st-jump a[href="#st-builder"]{display:none!important}
