@@ -205,3 +205,31 @@ Export the Search Console Page indexing report, including the reason table and e
 - Whether the URL is intended to be indexed.
 
 Also provide the AdSense site details view if it displays any additional information beneath "Low-value content". Do not share login credentials or verification codes.
+
+
+## 11. Owner-provided Search Console performance evidence
+
+The site owner supplied a screenshot of Search Console → Performance with the **16 months** range selected and Search type set to **Web (text)**.
+
+The visible summary cards show:
+- Total clicks: **5**
+- Total impressions: **3.3K**
+- Average CTR: **0.2%**
+- Average position: **20**
+
+### Interpretation
+
+The report indicates that the property has received some Google web-search impressions but very few clicks during the selected period. The reported average position is around position 20. These are property-level summary values; the screenshot does not identify which pages or queries generated the impressions and clicks.
+
+This performance evidence supports a need to improve discoverability, search-result relevance and page targeting. It does **not** establish the cause of the AdSense Low-value content decision, and it does not show whether content quality was assessed as low on any particular URL.
+
+### Next evidence to inspect
+
+Export the Search Console Performance report for the same 16-month period, including:
+- Queries
+- Pages
+- Countries
+- Devices
+- Search appearance, if available
+
+Use the Pages and Queries tabs to identify pages receiving impressions but no clicks, and pages with clicks. Do not rewrite pages solely because they have low clicks: check search intent, impressions, position, page purpose and actual content quality first.
