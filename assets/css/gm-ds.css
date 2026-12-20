@@ -390,3 +390,6 @@ html:root[data-theme="dark"] .gx-search input, html:root[data-theme="dark"] .v2-
   #gm-hadith-bar .hd-art { display: none; }
   #gm-hadith-bar { padding-block: 8px; }
 }
+
+/* article sidebar: box headings at a reading size, not page-heading size */
+.side-col h2, .side-col h3 { font-size: 1.15rem !important; line-height: 1.3 !important; letter-spacing: -.01em !important; margin: 0 0 12px !important; }
