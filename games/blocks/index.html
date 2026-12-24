@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Blocks | Family Games | GM Tools Hub</title>
+<meta name="description" content="Play Blocks free in your browser. Easy, normal and hard levels. No ads, no sign-up and no tracking.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://gmtoolshub.com/games/blocks/">
+<meta name="theme-color" content="#0F1B4D">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/base.css?v=ee71db6b">
+<link rel="stylesheet" href="../shared/game.css?v=cebf6ab0">
+<link rel="stylesheet" href="../blocks/style.css?v=0a9ae311">
+<script src="../shared/audio.js?v=0520709a" defer></script>
+<script src="../shared/ui.js?v=11a40591" defer></script>
+<script src="../shared/input.js?v=00b5b6c5" defer></script>
+<script src="../blocks/logic.js?v=9fe35633" defer></script>
+<script src="../blocks/game.js?v=f28b60b3" defer></script>
+</head>
+<body class="game-page has-pad" data-game="blocks">
+<a class="skip-link" href="#main">Skip to the game</a>
+<header class="game-header"><a class="back-link" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6"/></svg>All games</a><h1>Blocks</h1><a class="home-link" href="../../" aria-label="GM Tools Hub home"><svg class="logo" viewBox="-2 0 42 22" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.6 5.9A8 8 0 1 0 17.5 11H10.5"/><path d="M22.5 19V3.5l7 10 7-10V19"/></svg></a></header>
+<main id="main" class="game-main">
+<div class="game-layout">
+<div class="play-area"><canvas id="board" class="board" width="360" height="540" tabindex="0" aria-describedby="how" aria-label="Blocks board"></canvas>
+<div id="overlay" class="overlay" role="region" aria-labelledby="overlay-title" hidden><h2 id="overlay-title"></h2><p id="overlay-message"></p><button id="overlay-action" type="button" class="btn">Play</button></div>
+</div>
+<dl class="stats"><div class="stat"><dt>Score</dt><dd id="score">0</dd></div><div class="stat"><dt>Best</dt><dd id="best">0</dd></div><div class="stat"><dt>Lines</dt><dd id="lines">0</dd></div><div class="stat"><dt>Next</dt><dd><canvas id="next" class="next-piece" width="48" height="24" role="img" aria-label="Next piece"></canvas></dd></div></dl>
+<div id="settings" class="game-settings">
+<div class="settings-head"><p class="settings-label" id="level-label">Level</p><button id="settings-close" class="tool" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<div class="difficulty" role="group" aria-labelledby="level-label" aria-description="Changing the level starts a new game"><button type="button" data-difficulty="easy" aria-pressed="false">Easy</button><button type="button" data-difficulty="normal" aria-pressed="true">Normal</button><button type="button" data-difficulty="hard" aria-pressed="false">Hard</button></div>
+<div class="how" id="how"><b>How to play</b><ul><li>Keyboard: arrow keys move and turn, Space drops</li><li>Touch: swipe to move, tap to turn</li><li>R restarts, Esc pauses</li></ul></div>
+</div>
+<div class="game-toolbar" role="group" aria-label="Game controls">
+<button id="pause" class="tool" type="button" aria-label="Pause" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="bars" d="M9 5v14M15 5v14"/><path class="go" d="m8 5 11 7-11 7Z"/></svg><span class="name" id="pause-name">Pause</span></button>
+<button id="restart" class="tool" type="button" aria-label="Restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.5"/><path d="M4 4v4.5h4.5"/></svg><span class="name">Restart</span></button>
+<button id="level-toggle" class="tool" type="button" aria-expanded="false" aria-controls="settings"><span class="sr-only">Level: </span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h7m5 0h4M4 17h4m5 0h7"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="10.5" cy="17" r="2.5"/></svg><span class="name" id="level-name">Normal</span></button>
+<button id="sound" class="tool" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10v4h3.5L12 18V6l-4.5 4Z"/><path class="on" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.3 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg><span class="name" id="sound-name">Sound off</span></button>
+<button id="fullscreen" class="tool" type="button" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="open" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path class="shut" d="M4 9h5V4m6 0v5h5M9 20v-5H4m16 0h-5v5"/></svg><span class="name" id="fullscreen-name">Full screen</span></button>
+</div>
+<div class="dpad five" role="group" aria-label="Piece controls"><button type="button" data-direction="left" aria-label="Move left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14 6-6 6 6 6"/></svg></button><button type="button" data-direction="down" aria-label="Move down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 10 6 6 6-6"/></svg></button><button type="button" data-direction="up" aria-label="Turn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12a7 7 0 1 1-2.05-4.95"/><path d="M19 4v4h-4"/></svg></button><button type="button" id="drop" aria-label="Drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></button><button type="button" data-direction="right" aria-label="Move right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6"/></svg></button></div>
+</div>
+<p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+<noscript><p>Please turn on JavaScript to play this game.</p></noscript>
+</main>
+</body>
+</html>

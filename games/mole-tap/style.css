@@ -1,0 +1,14 @@
+/* Adapted from OpenGames (https://github.com/opengames-dev/opengames-dev.github.io).
+   MIT License, Copyright (c) 2026 OpenGames contributors. Full text: /games/LICENSE.txt
+   Changes for GM Tools Hub: navy colours. */
+.mole-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(6px, 1.4vmin, 12px); touch-action: manipulation; }
+.hole { min-width: 0; min-height: 0; padding: 0; position: relative; overflow: hidden; border: 0; border-radius: 14px; background: #13225E; touch-action: manipulation; }
+.hole:hover { background: #182A6C; }
+.hole::before { content: ''; position: absolute; bottom: 8%; left: 6%; width: 88%; height: 32%; border-radius: 50%; background: #050B26; box-shadow: 0 5px 0 #2F4694; }
+.mole-clip { position: absolute; inset: 0 5% 14%; overflow: hidden; border-radius: 0 0 48% 48%; }
+.mole { position: absolute; left: 4%; bottom: -2%; width: 92%; height: 85%; transform: translateY(105%); transition: transform .13s ease-out; }
+.hole.up .mole { transform: translateY(0); }
+.hole.hit .mole { transform: translateY(20%) rotate(-9deg); }
+.hole.hit::after { content: '+1'; position: absolute; inset: 6% 0 auto; color: #FFC94D; font-size: clamp(22px, 5vmin, 40px); line-height: 1; font-weight: 700; animation: pop .25s ease-out; }
+.hole-number { position: absolute; right: 8px; top: 6px; font-size: 13px; line-height: 16px; font-weight: 600; color: #A9BBF0; }
+@keyframes pop { from { transform: translateY(8px); opacity: .3; } to { transform: translateY(0); opacity: 1; } }

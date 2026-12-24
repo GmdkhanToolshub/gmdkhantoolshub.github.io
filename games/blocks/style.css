@@ -1,0 +1,9 @@
+/* Adapted from OpenGames (https://github.com/opengames-dev/opengames-dev.github.io).
+   MIT License, Copyright (c) 2026 OpenGames contributors. Full text: /games/LICENSE.txt
+   Changes for GM Tools Hub: sized for the GM Tools Hub game screen. */
+/* The board is 12 squares wide and 18 high. */
+.game-page { --board-ratio: calc(2 / 3); }
+.play-area .board { aspect-ratio: 2 / 3; }
+.next-piece { display: block; width: 48px; height: 24px; margin-inline: auto; }
+@media (max-width: 420px) { .stats { gap: 20px; } }
+@media (orientation: landscape) and (min-width: 900px) and (min-height: 640px) { .next-piece { margin: 2px 0; } }

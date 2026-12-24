@@ -1,0 +1,27 @@
+/* Shared look for /games/. Colours come from the GM Intelligence Hub dashboards.
+   Nothing outside /games/ loads this file. */
+@font-face { font-family: "Inter"; src: url("../../assets/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --navy: #0F1B4D; --deep: #081030; --well: #0B1640; --side-bg: rgba(4, 9, 34, .55);
+  --raised: #17265F; --raised-2: #203276; --edge: #2A3B7A;
+  --soft: #C4D1F5; --panel: #F6F9FF; --ink: #0F1B4D; --ink-2: #4A5A82; --line: #DCE5F5;
+  --blue: #1F57F2; --blue-2: #1743C4; --focus: #9FF2FF;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--deep); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 16px/1.6 var(--font); color: #fff; background: linear-gradient(180deg, var(--navy), var(--deep)) no-repeat; background-size: 100% 100dvh; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 12px; background: var(--blue); color: #fff; font-size: 16px; font-weight: 600; text-decoration: none; }
+.btn:hover { background: var(--blue-2); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: fixed; top: -80px; left: 12px; z-index: 20; padding: 12px 16px; border-radius: 10px; background: var(--panel); color: var(--ink); font-weight: 600; }
+.skip-link:focus { top: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition: none !important; scroll-behavior: auto !important; }
+}

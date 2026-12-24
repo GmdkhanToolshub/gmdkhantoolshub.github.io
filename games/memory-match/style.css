@@ -1,0 +1,15 @@
+/* Adapted from OpenGames (https://github.com/opengames-dev/opengames-dev.github.io).
+   MIT License, Copyright (c) 2026 OpenGames contributors. Full text: /games/LICENSE.txt
+   Changes for GM Tools Hub: navy colours. */
+.memory-board { display: grid; grid-template-columns: repeat(var(--columns, 4), 1fr); gap: clamp(6px, 1.4vmin, 12px); touch-action: manipulation; }
+.memory-card { min-width: 0; min-height: 0; padding: 0; position: relative; border: 0; border-radius: 10px; background: transparent; perspective: 650px; }
+.card-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .22s ease; }
+.card-back, .card-front { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.card-back { background: #2A48B8; border: 1px solid #4A69DC; }
+.card-back::after { content: ''; width: 34%; aspect-ratio: 1; border: 3px solid #8FA8F5; border-radius: 6px; transform: rotate(45deg); }
+.memory-card:hover:not(.revealed):not(.matched) .card-back { background: #3557D6; }
+.card-front { background: #F6F9FF; color: var(--hue, #1F57F2); transform: rotateY(180deg); }
+.card-front svg { width: 58%; height: 58%; }
+.memory-card.revealed .card-inner, .memory-card.matched .card-inner { transform: rotateY(180deg); }
+.memory-card.matched .card-front { box-shadow: inset 0 0 0 4px #3DCB8A; }
+.memory-card.matched .card-front::after { content: '\2713'; position: absolute; right: 8px; bottom: 6px; font-size: 14px; line-height: 1; font-weight: 700; color: #0B6B45; }
